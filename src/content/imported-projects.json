@@ -1,0 +1,579 @@
+[
+  {
+    "slug": "60ix",
+    "name": {
+      "ar": "60ix",
+      "en": "60ix"
+    },
+    "client": null,
+    "year": null,
+    "type": {
+      "ar": "منصة ويب + مجتمع",
+      "en": "Web platform + community"
+    },
+    "category": "marketplace",
+    "services": [
+      "web-mobile"
+    ],
+    "shortDescription": {
+      "ar": "منصة لخدمات ومنتجات الحيوانات الأليفة والخيول، بتجمع الموردين والعيادات والمستخدمين في مكان واحد.",
+      "en": "A platform for pet and horse products and services that brings vendors, clinics and owners together in one place."
+    },
+    "description": {
+      "ar": "60IX منصة رقمية متخصصة في منتجات وخدمات رعاية الحيوانات الأليفة والخيول، بتجمع كل احتياجات المستخدمين في مكان واحد بتجربة استخدام بسيطة ومنظمة.",
+      "en": "60IX is a digital platform specializing in pet and livestock products and services, bringing all user needs together in one place with a simple and organized user experience."
+    },
+    "problem": {
+      "ar": "السوق كان بيعاني من تشتت الخدمات والمنتجات وعدم وجود منصة موثوقة تجمع مزودي الخدمات ومحبي الحيوانات في مكان واحد.",
+      "en": "The market was suffering from the fragmentation of services and products, and the absence of a reliable platform to bring service providers and pet lovers together."
+    },
+    "solution": {
+      "ar": "تصميم وتنفيذ منصة موحدة بتربط المستخدمين بمزودي الخدمات والمنتجات، مع واجهة سهلة وتنظيم واضح يسهل الوصول لكل الخدمات بسرعة.",
+      "en": "Design and implementation of a unified platform connecting users with service providers and pet lovers, with a simple and organized interface making it easy to access all services quickly."
+    },
+    "features": {
+      "en": [
+        "Vendor profiles with branches, services and ratings",
+        "Discounts/offers",
+        "Community feed with posts and hashtags",
+        "Real-time chat between users and vendors"
+      ],
+      "ar": [
+        "صفحات للبائعين بالفروع والخدمات والتقييمات",
+        "خصومات وعروض",
+        "مجتمع فيه منشورات وهاشتاجات",
+        "شات مباشر بين المستخدمين والبائعين"
+      ]
+    },
+    "technologies": [
+      "Vue.js",
+      "Nuxt.js",
+      "TypeScript",
+      "REST API",
+      "Pinia",
+      "Tailwind CSS",
+      "Socket.io",
+      "Laravel",
+      "MySQL",
+      "AWS"
+    ],
+    "links": {
+      "website": "https://60ix.com/"
+    },
+    "images": [
+      {
+        "src": "/projects/60ix/1.jpg",
+        "width": 2000,
+        "height": 1333,
+        "kind": "desktop",
+        "original": "603.png",
+        "caption": "Home page on a laptop mockup"
+      },
+      {
+        "src": "/projects/60ix/2.jpg",
+        "width": 2000,
+        "height": 1381,
+        "kind": "desktop",
+        "original": "605.png",
+        "caption": "Messaging between users and vendors"
+      },
+      {
+        "src": "/projects/60ix/3.png",
+        "width": 1080,
+        "height": 1920,
+        "kind": "phone",
+        "original": "601.png",
+        "caption": "Mobile web: offers and community"
+      }
+    ],
+    "notes": "Skipped 602.png and 604.png: they show a real vendor account email and phone number."
+  },
+  {
+    "slug": "contracting-system",
+    "name": {
+      "ar": "نظام إدارة المقاولات",
+      "en": "Contracting System"
+    },
+    "client": null,
+    "year": null,
+    "type": {
+      "ar": "نظام إدارة مشاريع إنشاءات",
+      "en": "Construction project management system"
+    },
+    "category": "erp",
+    "services": [
+      "erp"
+    ],
+    "shortDescription": {
+      "ar": "نظام لإدارة مشاريع المقاولات: الأنشطة والجدول الزمني، المشتريات، الملاحظات (Snags)، ولوحات متابعة الأداء والتكلفة.",
+      "en": "A construction project management system: activities and schedule, procurement, snag lists, and cost/performance dashboards."
+    },
+    "description": {
+      "ar": "Contracting System هو نظام رقمي متقدّم للذكاء الاصطناعي والرؤية الحاسوبية بيحوّل البيانات البصرية (صور/فيديو) إلى تحليلات ورؤى ذكية تُستخدم في الأتمتة واتخاذ القرار في الأعمال.",
+      "en": "Contracting System is an advanced digital system for artificial intelligence and computer vision that converts visual data (images/videos) into smart analyses and intelligent views used in automation and decision-making in business."
+    },
+    "problem": {
+      "ar": "كان في صعوبة في تحليل البيانات البصرية الكبيرة تلقائيًا بدون تدخل بشري دقيق، خصوصًا في التطبيقات الصناعية/المراقبة حيث البيانات الضخمة بتحتاج تحليل فوري وذكي.",
+      "en": "It was difficult to automatically analyze large visual data without precise human intervention, especially in industrial/monitoring applications where large data requires immediate and smart analysis."
+    },
+    "solution": {
+      "ar": "قدّمنا واجهة ونظام متكامل بيستخدم تقنيات الذكاء الاصطناعي لتحليل الصور والفيديو realtime، وبيدّي نتائج فورية ورؤى واضحة بدل التحليل اليدوي التقليدي.",
+      "en": "We provided an integrated interface and system that uses artificial intelligence techniques to analyze images and videos in real-time, and provides immediate and clear results instead of traditional manual analysis."
+    },
+    "features": {
+      "en": [
+        "Activity table with status, % complete and dates",
+        "WBS tree view",
+        "Project dashboard: duration, budget, planned/earned value, schedule variance, SPI",
+        "Procurement table and dashboard (lead type, delivery frequency)",
+        "Snag list and dashboard (status, priority, discipline)"
+      ],
+      "ar": [
+        "جدول الأنشطة بالحالة ونسبة الإنجاز والتواريخ",
+        "شجرة WBS",
+        "لوحة المشروع: المدة والميزانية والقيمة المخططة والمكتسبة والانحراف ومؤشر SPI",
+        "جدول ولوحة المشتريات",
+        "قائمة ولوحة الملاحظات (Snags)"
+      ]
+    },
+    "technologies": [
+      "Vue.js",
+      "Naive UI",
+      "TypeScript",
+      "Tailwind CSS",
+      "MongoDB",
+      "Node.js",
+      "Socket.io",
+      "AWS S3"
+    ],
+    "links": {
+      "website": "https://v2-deeper-vision-system.codebase-product.com/"
+    },
+    "images": [
+      {
+        "src": "/projects/contracting-system/1.png",
+        "width": 1661,
+        "height": 817,
+        "kind": "desktop",
+        "original": "deep1.png",
+        "caption": "Project activities table (Luxury Mall)"
+      },
+      {
+        "src": "/projects/contracting-system/2.png",
+        "width": 1405,
+        "height": 833,
+        "kind": "desktop",
+        "original": "deep2.png",
+        "caption": "WBS tree"
+      },
+      {
+        "src": "/projects/contracting-system/3.png",
+        "width": 1585,
+        "height": 834,
+        "kind": "desktop",
+        "original": "deep3.png",
+        "caption": "Project dashboard: budget, earned value, SPI"
+      },
+      {
+        "src": "/projects/contracting-system/4.jpg",
+        "width": 1661,
+        "height": 1288,
+        "kind": "desktop",
+        "original": "deep4.jpg",
+        "caption": "Procurement table and dashboard"
+      },
+      {
+        "src": "/projects/contracting-system/5.jpg",
+        "width": 1661,
+        "height": 1288,
+        "kind": "desktop",
+        "original": "deep5.jpg",
+        "caption": "Snag list and dashboard"
+      }
+    ],
+    "notes": "The portfolio text (description/problem/solution) talks about AI computer vision, but every screenshot is a construction project-management tool (activities, WBS, procurement, snags, earned value). shortDescription and features are written from the screenshots. Ask the owner which is right before publishing."
+  },
+  {
+    "slug": "nalgrp",
+    "name": {
+      "ar": "نجوم العالم (NALGRP)",
+      "en": "Nejoum Al-Alam (NALGRP)"
+    },
+    "client": null,
+    "year": null,
+    "type": {
+      "ar": "موقع شركة + تطبيق",
+      "en": "Company website + app"
+    },
+    "category": "logistics",
+    "services": [
+      "web-mobile"
+    ],
+    "shortDescription": {
+      "ar": "موقع لشركة استيراد سيارات من المزادات الأمريكية وشحنها للموانئ، مع عرض واضح للخدمات وتطبيق للعملاء.",
+      "en": "Website for a company importing cars from US auctions and shipping them to ports, with clear service pages and a customer app."
+    },
+    "description": {
+      "ar": "Nejoum Al-Alam (NALGRP) موقع تجاري لخدمات استيراد السيارات من المزادات الأمريكية وتسهيل نقلها إلى الموانئ، مع واجهة عرض خدمات واضحة للمستخدمين.",
+      "en": "Nejoum Al-Alam (NALGRP) is a commercial website for importing cars from American auctions and facilitating their transfer to ports, with a clear service display interface for users."
+    },
+    "problem": {
+      "ar": "العملاء كانوا بيواجهوا صعوبة في استيراد سيارات من المزادات الأمريكية وإجراءات الشحن والتخليص بشكل سهل وموثوق.",
+      "en": "Customers struggled to import cars from US auctions and to handle shipping and customs clearance easily and reliably."
+    },
+    "solution": {
+      "ar": "قمنا ببناء منصة منظمة بتعرض الخدمات بوضوح (استيراد + شحن + دعم) لتسهيل العملية بالكامل وتقديم تجربة مستخدم بسيطة وموثوقة.",
+      "en": "We built a platform that displays services clearly (import + shipping + support) to make the whole process easy and reliable for users."
+    },
+    "features": {
+      "en": [
+        "Services: car buying, selling, shipping, sub-customers",
+        "Customer login",
+        "Companion mobile app"
+      ],
+      "ar": [
+        "خدمات: شراء وبيع وشحن السيارات والعملاء الفرعيين",
+        "تسجيل دخول للعملاء",
+        "تطبيق موبايل مصاحب"
+      ]
+    },
+    "technologies": [
+      "Vue.js",
+      "PrimeVue",
+      "TypeScript",
+      "REST API",
+      "Vuex",
+      "Tailwind CSS",
+      "Firebase",
+      "Laravel",
+      "MySQL"
+    ],
+    "links": {
+      "website": "https://nalgrp.net/"
+    },
+    "images": [
+      {
+        "src": "/projects/nalgrp/1.jpg",
+        "width": 2000,
+        "height": 1146,
+        "kind": "desktop",
+        "original": "n1.png",
+        "caption": "Home page hero and about"
+      },
+      {
+        "src": "/projects/nalgrp/2.jpg",
+        "width": 2000,
+        "height": 1030,
+        "kind": "desktop",
+        "original": "n2.png",
+        "caption": "Services page with app mockup"
+      },
+      {
+        "src": "/projects/nalgrp/3.jpg",
+        "width": 2000,
+        "height": 1088,
+        "kind": "desktop",
+        "original": "n3.png",
+        "caption": "Services grid"
+      }
+    ],
+    "notes": "problem.en rewritten: the portfolio English problem text was a copy of the description."
+  },
+  {
+    "slug": "zalameh",
+    "name": {
+      "ar": "زلمة",
+      "en": "Zalameh"
+    },
+    "client": null,
+    "year": null,
+    "type": {
+      "ar": "دليل متاجر / ماركت بليس",
+      "en": "Store directory / marketplace"
+    },
+    "category": "marketplace",
+    "services": [
+      "web-mobile"
+    ],
+    "shortDescription": {
+      "ar": "دليل شامل للمتاجر المحلية في الأردن: مطاعم ومحلات وخدمات في فئات مختلفة، مع صفحة لكل متجر.",
+      "en": "A directory of local stores in Jordan: restaurants, shops and services across categories, with a profile page for each store."
+    },
+    "description": {
+      "ar": "Zalameh.app هو موقع/منصة رقمية بتجمع متاجر محلية وعروض منتجات وخدمات في فئات مختلفة (ألبسة، أكل، إلكترونيات، خدمات، إلخ) علشان المستخدم يقدر يتصفح المتاجر بسهولة ويلاقي اللي يحتاجه.",
+      "en": "Zalameh.app is a digital platform that brings local stores and product and service offers in different categories (clothing, food, electronics, services, etc.) so users can easily browse stores and find what they need."
+    },
+    "problem": {
+      "ar": "العديد من أصحاب المشاريع الصغيرة ماعندهمش مكان مركزي لعرض منتجاتهم وخدماتهم أونلاين بشكل منظم وجذاب.",
+      "en": "Many small business owners have no central place to show their products and services online in an organized and attractive way."
+    },
+    "solution": {
+      "ar": "قمنا ببناء منصة منظمة لعرض المتاجر وفئات المنتجات بطريقة سهلة للتصفح مع دعوة أصحاب المشاريع للانضمام، مما سهل الوصول للـcustomers وعرض الخدمات بشكل احترافي.",
+      "en": "We built a platform that displays stores and product categories in an easy-to-browse way and invites business owners to join, making it easy to reach customers and present services professionally."
+    },
+    "features": {
+      "en": [
+        "Search across 2,500+ stores",
+        "Categories with store counts",
+        "Store profiles: hours, location, offers, photos, videos, branches, jobs",
+        "Subscription plans for stores"
+      ],
+      "ar": [
+        "بحث في أكتر من 2,500 متجر",
+        "فئات بعدد المتاجر",
+        "صفحة لكل متجر: المواعيد والموقع والعروض والصور والفيديوهات والفروع والوظائف",
+        "باقات اشتراك للمتاجر"
+      ]
+    },
+    "technologies": [
+      "Vue.js",
+      "Python",
+      "Django",
+      "Tailwind CSS",
+      "Firebase",
+      "Stripe",
+      "AWS"
+    ],
+    "links": {
+      "website": "https://zalameh.app/"
+    },
+    "images": [
+      {
+        "src": "/projects/zalameh/1.jpg",
+        "width": 2000,
+        "height": 1147,
+        "kind": "desktop",
+        "original": "z1.png",
+        "caption": "Home page: search and categories"
+      },
+      {
+        "src": "/projects/zalameh/2.jpg",
+        "width": 2000,
+        "height": 1145,
+        "kind": "desktop",
+        "original": "z2.png",
+        "caption": "Restaurants listing"
+      },
+      {
+        "src": "/projects/zalameh/3.jpg",
+        "width": 2000,
+        "height": 1140,
+        "kind": "desktop",
+        "original": "z3.png",
+        "caption": "Store profile page"
+      },
+      {
+        "src": "/projects/zalameh/4.jpg",
+        "width": 2000,
+        "height": 1143,
+        "kind": "desktop",
+        "original": "z4.png",
+        "caption": "All categories"
+      }
+    ],
+    "notes": null
+  },
+  {
+    "slug": "mawthoq",
+    "name": {
+      "ar": "موثوق",
+      "en": "Mawthoq"
+    },
+    "client": null,
+    "year": null,
+    "type": {
+      "ar": "منصة B2B (مدارس وموردين)",
+      "en": "B2B platform (schools & suppliers)"
+    },
+    "category": "marketplace",
+    "services": [
+      "web-mobile",
+      "automation"
+    ],
+    "shortDescription": {
+      "ar": "منصة بتربط المدارس بالموردين: طلبات وعروض ومقارنة وموافقات وتقارير إنفاق في مكان واحد.",
+      "en": "A platform connecting schools with suppliers: requests, offers, comparison, approvals and spending reports in one place."
+    },
+    "description": {
+      "ar": "منصة ذكية بتربط المدارس بالموردين في مكان واحد، علشان تسهّل إدارة الطلبات، مقارنة العروض، واتخاذ قرارات أسرع وأدق.",
+      "en": "A smart platform that connects schools with suppliers in one place, to simplify order management, compare offers, and make faster, more accurate decisions."
+    },
+    "problem": {
+      "ar": "المدارس بتعاني من صعوبة في الوصول لموردين موثوقين، وبتضيع وقت كبير في مقارنة العروض وإدارة الطلبات بشكل يدوي وغير منظم.",
+      "en": "Schools struggle to find reliable suppliers and waste significant time comparing offers and managing orders manually and inefficiently."
+    },
+    "solution": {
+      "ar": "بنقدملك نظام متكامل يسهّل التواصل مع الموردين، مقارنة العروض بسهولة، وإدارة كل العمليات من خلال منصة واحدة بشكل منظم واحترافي.",
+      "en": "An integrated system that makes it easy to communicate with suppliers, compare offers and manage every operation through one organized, professional platform."
+    },
+    "features": {
+      "en": [
+        "Separate journeys for schools and suppliers",
+        "Instant order notifications",
+        "Offer comparison and documented approvals",
+        "Spending dashboard and reports"
+      ],
+      "ar": [
+        "رحلة منفصلة للمدارس وللموردين",
+        "إشعارات فورية بالطلبات",
+        "مقارنة العروض وموافقات موثقة",
+        "لوحة وتقارير الإنفاق"
+      ]
+    },
+    "technologies": [
+      "React.js",
+      "ASP.NET",
+      "Tailwind CSS",
+      "SignalR",
+      "Stripe",
+      "AWS"
+    ],
+    "links": {
+      "website": "https://mawthoq.app/"
+    },
+    "images": [
+      {
+        "src": "/projects/mawthoq/1.jpg",
+        "width": 2000,
+        "height": 1142,
+        "kind": "desktop",
+        "original": "m1.png",
+        "caption": "Hero"
+      },
+      {
+        "src": "/projects/mawthoq/2.jpg",
+        "width": 2000,
+        "height": 1144,
+        "kind": "desktop",
+        "original": "m2.png",
+        "caption": "Solutions for schools and suppliers"
+      },
+      {
+        "src": "/projects/mawthoq/3.jpg",
+        "width": 2000,
+        "height": 1144,
+        "kind": "desktop",
+        "original": "m3.png",
+        "caption": "Dashboard preview"
+      },
+      {
+        "src": "/projects/mawthoq/4.jpg",
+        "width": 2000,
+        "height": 1143,
+        "kind": "desktop",
+        "original": "m4.png",
+        "caption": "Trust and partners"
+      },
+      {
+        "src": "/projects/mawthoq/5.jpg",
+        "width": 2000,
+        "height": 1145,
+        "kind": "desktop",
+        "original": "m5.png",
+        "caption": "Call to action and footer"
+      }
+    ],
+    "notes": "The portfolio calls it \"Maosouk\"; the screenshots and domain say Mawthoq (موثوق), so that name is used."
+  },
+  {
+    "slug": "tijara",
+    "name": {
+      "ar": "تجارة",
+      "en": "Tijara"
+    },
+    "client": null,
+    "year": null,
+    "type": {
+      "ar": "متجر إلكتروني",
+      "en": "E-commerce store"
+    },
+    "category": "ecommerce",
+    "services": [
+      "web-mobile"
+    ],
+    "shortDescription": {
+      "ar": "متجر إلكتروني متكامل (مثال: متجر قهوة) بعروض وفئات وصفحة منتج وسلة ودفع على خطوات.",
+      "en": "A full e-commerce storefront (shown as a coffee shop) with offers, categories, product pages, cart and step-by-step checkout."
+    },
+    "description": {
+      "ar": "منصة تجارة إلكترونية متكاملة تتيح لك عرض منتجاتك باحترافية، إدارة الطلبات بسهولة، وتقديم تجربة شراء سلسة تزيد من مبيعاتك.",
+      "en": "A powerful e-commerce platform that lets you showcase products professionally, manage orders easily, and deliver a seamless shopping experience that boosts sales."
+    },
+    "problem": {
+      "ar": "العديد من أصحاب المشاريع الصغيرة ماعندهمش مكان مركزي لعرض منتجاتهم وخدماتهم أونلاين بشكل منظم وجذاب.",
+      "en": "Many small business owners have no central place to show their products and services online in an organized and attractive way."
+    },
+    "solution": {
+      "ar": "قمنا ببناء منصة منظمة لعرض المتاجر وفئات المنتجات بطريقة سهلة للتصفح مع دعوة أصحاب المشاريع للانضمام، مما سهل الوصول للـcustomers وعرض الخدمات بشكل احترافي.",
+      "en": "We built an organized platform that displays stores and product categories in an easy-to-browse way, making it easy to reach customers and present products professionally."
+    },
+    "features": {
+      "en": [
+        "Offers carousel and categories",
+        "Product page with variants (color, weight) and gallery",
+        "Cart with VAT and discount codes",
+        "5-step checkout (cart, address, payment, review, confirm)"
+      ],
+      "ar": [
+        "عروض وفئات",
+        "صفحة منتج بالاختيارات (اللون والوزن) ومعرض صور",
+        "سلة بالضريبة وكود الخصم",
+        "دفع على 5 خطوات (السلة، العنوان، الدفع، المراجعة، التأكيد)"
+      ]
+    },
+    "technologies": [
+      "Next.js",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "Paymob",
+      "AWS"
+    ],
+    "links": {
+      "website": "https://tijara-ecommerce.figma.site/"
+    },
+    "images": [
+      {
+        "src": "/projects/tijara/1.jpg",
+        "width": 2000,
+        "height": 1147,
+        "kind": "desktop",
+        "original": "t1.png",
+        "caption": "Home page hero and offers"
+      },
+      {
+        "src": "/projects/tijara/2.jpg",
+        "width": 2000,
+        "height": 1143,
+        "kind": "desktop",
+        "original": "t2.png",
+        "caption": "Categories and offers"
+      },
+      {
+        "src": "/projects/tijara/3.jpg",
+        "width": 2000,
+        "height": 1143,
+        "kind": "desktop",
+        "original": "t3.png",
+        "caption": "Product page"
+      },
+      {
+        "src": "/projects/tijara/4.jpg",
+        "width": 2000,
+        "height": 1145,
+        "kind": "desktop",
+        "original": "t4.png",
+        "caption": "Cart"
+      },
+      {
+        "src": "/projects/tijara/5.jpg",
+        "width": 2000,
+        "height": 1147,
+        "kind": "desktop",
+        "original": "t5.png",
+        "caption": "Checkout: shipping address"
+      }
+    ],
+    "notes": "problem/solution in the portfolio are copied from Zalameh. The link is a figma.site prototype, not a live store; ask the owner for the real link."
+  }
+]
