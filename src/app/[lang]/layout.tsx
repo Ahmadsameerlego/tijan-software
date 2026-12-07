@@ -1,0 +1,51 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { Alexandria, IBM_Plex_Sans_Arabic } from "next/font/google";
+import "../globals.css";
+import { Navbar } from "@/components/Navbar";
+import { Footer } from "@/components/Footer";
+import { dir, isLocale, locales } from "@/lib/i18n";
+import { brand } from "@/content/site";
+
+const display = Alexandria({ subsets: ["arabic", "latin"], variable: "--font-alexandria", display: "swap" });
+const body = IBM_Plex_Sans_Arabic({
+  subsets: ["arabic", "latin"],
+  weight: ["300", "400", "500", "600", "700"],
+  variable: "--font-plex",
+  display: "swap",
+});
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return locales.map((lang) => ({ lang }));
+}
+
+export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Promise<Metadata> {
+  const { lang } = await params;
+  if (!isLocale(lang)) return {};
+  return {
+    metadataBase: new URL("https://tijan.sa"),
+    title: {
+      default: `${brand.name[lang]} | ${brand.tagline[lang]}`,
+      template: `%s | ${brand.name[lang]}`,
+    },
+    description: brand.description[lang],
+    alternates: { languages: { ar: "/ar", en: "/en" } },
+    openGraph: { siteName: brand.name[lang], locale: lang === "ar" ? "ar_SA" : "en_US", type: "website" },
+  };
+}
+
+export default async function LangLayout({ children, params }: LayoutProps<"/[lang]">) {
+  const { lang } = await params;
+  if (!isLocale(lang)) notFound();
+  return (
+    <html lang={lang} dir={dir(lang)} className={`${display.variable} ${body.variable}`}>
+      <body className="noise min-h-screen overflow-x-hidden">
+        <Navbar lang={lang} />
+        <main>{children}</main>
+        <Footer lang={lang} />
+      </body>
+    </html>
+  );
+}
