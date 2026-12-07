@@ -182,3 +182,40 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* ---------- Arabic typography ----------
+   Arabic glyphs (ascenders, dots, shadda) need much more leading than Latin,
+   and letter-spacing breaks the joined script. */
+:lang(ar) h1 {
+  line-height: 1.4 !important;
+  letter-spacing: 0 !important;
+}
+:lang(ar) h2 {
+  line-height: 1.5 !important;
+  letter-spacing: 0 !important;
+}
+:lang(ar) h3,
+:lang(ar) h4 {
+  line-height: 1.6 !important;
+  letter-spacing: 0 !important;
+}
+:lang(ar) p,
+:lang(ar) li {
+  line-height: 1.95;
+}
+:lang(ar) .uppercase {
+  letter-spacing: 0 !important;
+}
+:lang(en) h1 {
+  line-height: 1.12;
+}
+
+/* visible but on-brand keyboard focus */
+:focus-visible {
+  outline: 2px solid #e9aa24;
+  outline-offset: 3px;
+  border-radius: 9999px;
+}
+:focus:not(:focus-visible) {
+  outline: none;
+}

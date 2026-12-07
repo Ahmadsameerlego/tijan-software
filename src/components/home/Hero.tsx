@@ -91,7 +91,7 @@ export function Hero({ lang }: { lang: Locale }) {
             {[c.h1a, c.h1b, c.h1c].map((line, k) => (
               <motion.span
                 key={k}
-                className={k === 1 ? "block text-gold-gradient animate-shimmer pb-2" : "block"}
+                className={k === 1 ? "block text-gold-gradient animate-shimmer py-1" : "block"}
                 initial={{ opacity: 0, y: 40, filter: "blur(10px)" }}
                 animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
                 transition={{ duration: 0.9, delay: 0.15 + k * 0.12, ease: [0.22, 1, 0.36, 1] }}
