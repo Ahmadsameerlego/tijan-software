@@ -31,3 +31,26 @@ The contact form is UI only (no backend yet): see `src/components/ContactForm.ts
 ## Pages
 
 - `/` Home · `/services` · `/services/[slug]` · `/work` · `/work/[slug]` · `/about` · `/contact`
+
+## Deploy to Cloudflare
+
+The site is a fully static export (`output: "export"` → `./out`) served by Cloudflare Workers static assets (`wrangler.jsonc`).
+`public/_redirects` sends `/` to `/ar`, and `public/_headers` sets long caching for static files.
+
+**Option A: from your machine**
+
+```bash
+npx wrangler login     # once, opens the browser
+npm run deploy         # next build + wrangler deploy
+```
+
+`npm run preview` runs the production build locally on Cloudflare's runtime (http://localhost:8787).
+
+**Option B: auto-deploy on every push (recommended)**
+
+Cloudflare dashboard → Workers & Pages → Create → Import a repository → pick `tijan-software`, then:
+
+- Build command: `npm run build`
+- Deploy command: `npx wrangler deploy`
+
+Custom domain: Worker → Settings → Domains & Routes → Add → Custom domain (e.g. `tijan.sa`).
