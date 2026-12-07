@@ -40,7 +40,15 @@ export default async function LangLayout({ children, params }: LayoutProps<"/[la
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
   return (
-    <html lang={lang} dir={dir(lang)} className={`${display.variable} ${body.variable}`}>
+    <html lang={lang} dir={dir(lang)} className={`${display.variable} ${body.variable}`} suppressHydrationWarning>
+      <head>
+        {/* apply saved theme before first paint (light is the default) */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if(localStorage.getItem("tijan-theme")==="dark")document.documentElement.classList.add("dark")}catch(e){}`,
+          }}
+        />
+      </head>
       <body className="noise min-h-screen overflow-x-hidden">
         <Navbar lang={lang} />
         <main>{children}</main>

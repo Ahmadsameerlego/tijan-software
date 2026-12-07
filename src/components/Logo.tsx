@@ -9,7 +9,7 @@ export function Logo({ lang, className = "" }: { lang: Locale; className?: strin
         <span className="font-display text-xl font-bold text-gold-gradient">
           {lang === "ar" ? "تيجان" : "TIJAN"}
         </span>
-        <span className="mt-1 text-[9px] font-medium uppercase tracking-[0.25em] text-slate-400">
+        <span className="mt-1 text-[9px] font-medium uppercase tracking-[0.25em] text-muted">
           {lang === "ar" ? "للبرمجيات والاستشارات" : "Software · Advisory"}
         </span>
       </span>

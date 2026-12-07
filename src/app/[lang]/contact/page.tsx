@@ -44,22 +44,22 @@ export default async function ContactPage({ params }: PageProps<"/[lang]/contact
                     <it.icon className="size-5" />
                   </span>
                   <span>
-                    <span className="block text-xs text-slate-500">{it.label}</span>
-                    <span dir={it.ltr ? "ltr" : undefined} className="mt-1 block text-sm leading-6 text-white">{it.value}</span>
+                    <span className="block text-xs text-subtle">{it.label}</span>
+                    <span dir={it.ltr ? "ltr" : undefined} className="mt-1 block text-sm leading-6 text-fg">{it.value}</span>
                   </span>
                 </>
               );
               return (
                 <Reveal key={i} delay={i * 0.06}>
                   {it.href ? (
-                    <a href={it.href} className="group flex items-center gap-4 rounded-2xl border border-white/[0.08] bg-ink-900/60 p-5 transition-colors hover:border-gold-500/40">{inner}</a>
+                    <a href={it.href} className="group flex items-center gap-4 rounded-2xl border border-line bg-surface/60 p-5 transition-colors hover:border-gold-500/40">{inner}</a>
                   ) : (
-                    <div className="group flex items-center gap-4 rounded-2xl border border-white/[0.08] bg-ink-900/60 p-5">{inner}</div>
+                    <div className="group flex items-center gap-4 rounded-2xl border border-line bg-surface/60 p-5">{inner}</div>
                   )}
                 </Reveal>
               );
             })}
-            <Reveal delay={0.3} className="relative h-56 overflow-hidden rounded-2xl border border-white/[0.08] bg-ink-900">
+            <Reveal delay={0.3} className="relative h-56 overflow-hidden rounded-2xl border border-line bg-surface">
               <div className="absolute inset-0 bg-grid opacity-60" />
               <svg className="absolute inset-0 h-full w-full opacity-30" viewBox="0 0 400 220" preserveAspectRatio="none">
                 <path d="M0 140 Q100 120 180 150 T400 110" stroke="#e9aa24" strokeWidth="1.5" fill="none" />
@@ -73,7 +73,7 @@ export default async function ContactPage({ params }: PageProps<"/[lang]/contact
                   <MapPin className="size-6" />
                 </span>
               </div>
-              <span className="absolute bottom-4 start-4 rounded-full bg-black/50 px-3 py-1.5 text-xs text-white backdrop-blur">{ar ? "الرياض، حي العليا" : "Riyadh, Al Olaya"}</span>
+              <span className="absolute bottom-4 start-4 rounded-full bg-black/50 px-3 py-1.5 text-xs text-[#fff] backdrop-blur">{ar ? "الرياض، حي العليا" : "Riyadh, Al Olaya"}</span>
             </Reveal>
           </div>
         </div>

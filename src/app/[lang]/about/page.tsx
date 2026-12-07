@@ -55,19 +55,19 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
             <div className="absolute size-60 rounded-full bg-gold-500/20 blur-[80px]" />
             <Image src="/brand/logo-trim.png" alt="Tijan" width={475} height={563} className="relative w-40 drop-shadow-[0_10px_40px_rgba(233,170,36,0.5)]" />
           </Reveal>
-          <Reveal delay={0.1} className="rounded-3xl border border-white/[0.08] bg-ink-900/60 p-8">
+          <Reveal delay={0.1} className="rounded-3xl border border-line bg-surface/60 p-8">
             <Target className="size-8 text-gold-400" />
-            <h2 className="mt-6 text-2xl font-bold text-white">{ar ? "رسالتنا" : "Our mission"}</h2>
-            <p className="mt-4 leading-8 text-slate-400">
+            <h2 className="mt-6 text-2xl font-bold text-fg">{ar ? "رسالتنا" : "Our mission"}</h2>
+            <p className="mt-4 leading-8 text-muted">
               {ar
                 ? "تمكين الشركات في المملكة والخليج من النمو بثقة، عبر حلول تقنية بمعايير عالمية وإدارة مالية دقيقة وشفافة."
                 : "Empowering companies across the Kingdom and the GCC to grow with confidence, through world-class technology and precise, transparent financial management."}
             </p>
           </Reveal>
-          <Reveal delay={0.2} className="rounded-3xl border border-white/[0.08] bg-ink-900/60 p-8">
+          <Reveal delay={0.2} className="rounded-3xl border border-line bg-surface/60 p-8">
             <Eye className="size-8 text-gold-400" />
-            <h2 className="mt-6 text-2xl font-bold text-white">{ar ? "رؤيتنا" : "Our vision"}</h2>
-            <p className="mt-4 leading-8 text-slate-400">
+            <h2 className="mt-6 text-2xl font-bold text-fg">{ar ? "رؤيتنا" : "Our vision"}</h2>
+            <p className="mt-4 leading-8 text-muted">
               {ar
                 ? "أن نكون الشريك الأول للتحول الرقمي والمالي في المنطقة، ومساهمًا فاعلًا في تحقيق مستهدفات رؤية المملكة ٢٠٣٠."
                 : "To be the region's leading partner for digital and financial transformation, and an active contributor to Saudi Vision 2030."}
@@ -77,24 +77,24 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
 
         <div className="mt-6 grid grid-cols-2 gap-6 lg:grid-cols-4">
           {stats.map((s, i) => (
-            <Reveal key={i} delay={i * 0.06} className="rounded-3xl border border-white/[0.08] p-7">
+            <Reveal key={i} delay={i * 0.06} className="rounded-3xl border border-line p-7">
               <div className="font-display text-4xl font-extrabold text-gold-gradient">
                 <Counter to={s.value} suffix={s.suffix} lang={lang} />
               </div>
-              <div className="mt-2 text-sm text-slate-400">{s.label[lang]}</div>
+              <div className="mt-2 text-sm text-muted">{s.label[lang]}</div>
             </Reveal>
           ))}
         </div>
       </Section>
 
-      <Section className="bg-ink-900/40">
+      <Section className="bg-surface/40">
         <SectionHeading eyebrow={ar ? "قيمنا" : "Our values"} title={ar ? <>ما يميّز <span className="text-gold-gradient">طريقة عملنا</span></> : <>What defines <span className="text-gold-gradient">how we work</span></>} />
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {values.map((v, i) => (
-            <Reveal key={i} delay={i * 0.06} className="rounded-3xl border border-white/[0.08] bg-ink-900/70 p-7">
+            <Reveal key={i} delay={i * 0.06} className="rounded-3xl border border-line bg-surface/70 p-7">
               <Icon name={v.icon} className="size-7 text-gold-400" />
-              <h3 className="mt-6 text-lg font-bold text-white">{v.title[lang]}</h3>
-              <p className="mt-3 text-sm leading-7 text-slate-400">{v.body[lang]}</p>
+              <h3 className="mt-6 text-lg font-bold text-fg">{v.title[lang]}</h3>
+              <p className="mt-3 text-sm leading-7 text-muted">{v.body[lang]}</p>
             </Reveal>
           ))}
         </div>
@@ -107,12 +107,12 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
           <div className="space-y-10">
             {timeline.map((t, i) => (
               <Reveal key={t.y} delay={i * 0.05} className={`relative grid gap-2 ps-10 sm:grid-cols-2 sm:ps-0 ${i % 2 ? "" : ""}`}>
-                <span className="absolute top-2 start-0 size-[15px] rounded-full border-2 border-gold-500 bg-ink-950 sm:start-1/2 sm:-ms-[7px]" />
+                <span className="absolute top-2 start-0 size-[15px] rounded-full border-2 border-gold-500 bg-bg sm:start-1/2 sm:-ms-[7px]" />
                 <div className={i % 2 ? "sm:order-2 sm:ps-12" : "sm:pe-12 sm:text-end"}>
                   <div className="font-display text-3xl font-bold text-gold-gradient">{t.y}</div>
                 </div>
                 <div className={i % 2 ? "sm:order-1 sm:pe-12 sm:text-end" : "sm:ps-12"}>
-                  <p className="text-lg leading-8 text-slate-200">{t.t[lang]}</p>
+                  <p className="text-lg leading-8 text-fg-2">{t.t[lang]}</p>
                 </div>
               </Reveal>
             ))}
@@ -124,13 +124,13 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
         <SectionHeading eyebrow={ar ? "فريق القيادة" : "Leadership"} title={ar ? <>العقول <span className="text-gold-gradient">خلف تيجان</span></> : <>The minds <span className="text-gold-gradient">behind Tijan</span></>} />
         <div className="grid grid-cols-2 gap-5 lg:grid-cols-4">
           {team.map((m, i) => (
-            <Reveal key={i} delay={i * 0.07} className="group overflow-hidden rounded-3xl border border-white/[0.08] bg-ink-900/60">
+            <Reveal key={i} delay={i * 0.07} className="group overflow-hidden rounded-3xl border border-line bg-surface/60">
               <div className="relative grid aspect-square place-items-center overflow-hidden" style={{ background: `radial-gradient(circle at 50% 30%, ${m.c}55, transparent 70%), #0b1a2e` }}>
-                <span className="font-display text-6xl font-black text-white/90 transition-transform duration-700 group-hover:scale-110">{m.name[lang].charAt(0)}</span>
+                <span className="font-display text-6xl font-black text-[#ffffffe6] transition-transform duration-700 group-hover:scale-110">{m.name[lang].charAt(0)}</span>
               </div>
               <div className="p-5">
-                <div className="font-bold text-white">{m.name[lang]}</div>
-                <div className="mt-1 text-sm text-slate-500">{m.role[lang]}</div>
+                <div className="font-bold text-fg">{m.name[lang]}</div>
+                <div className="mt-1 text-sm text-subtle">{m.role[lang]}</div>
               </div>
             </Reveal>
           ))}

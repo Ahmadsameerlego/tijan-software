@@ -9,8 +9,8 @@ export function PageHero({ eyebrow, title, body, children }: { eyebrow: string; 
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <Reveal className="max-w-4xl">
           <Eyebrow>{eyebrow}</Eyebrow>
-          <h1 className="mt-6 text-4xl font-extrabold leading-[1.2] text-white sm:text-6xl sm:leading-[1.15]">{title}</h1>
-          {body && <p className="mt-6 max-w-2xl text-base leading-8 text-slate-400 sm:text-lg">{body}</p>}
+          <h1 className="mt-6 text-4xl font-extrabold leading-[1.2] text-fg sm:text-6xl sm:leading-[1.15]">{title}</h1>
+          {body && <p className="mt-6 max-w-2xl text-base leading-8 text-muted sm:text-lg">{body}</p>}
         </Reveal>
         {children}
       </div>

@@ -21,8 +21,8 @@ export function Button({
       className={clsx(
         "group relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full px-6 py-3.5 text-sm font-semibold transition-all duration-300",
         variant === "gold"
-          ? "bg-gradient-to-b from-gold-300 to-gold-500 text-ink-950 shadow-[0_10px_40px_-10px] shadow-gold-500/60 hover:shadow-gold-400/80 hover:-translate-y-0.5"
-          : "border border-white/12 bg-white/[0.03] text-white hover:border-gold-500/50 hover:bg-gold-500/[0.06]",
+          ? "bg-gradient-to-b from-[#f7cf6b] to-gold-500 text-ink-950 shadow-[0_10px_40px_-10px] shadow-gold-500/60 hover:shadow-gold-400/80 hover:-translate-y-0.5"
+          : "border border-line bg-fg/[0.03] text-fg hover:border-gold-500/50 hover:bg-gold-500/[0.06]",
         className,
       )}
     >

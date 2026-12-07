@@ -87,7 +87,7 @@ export function Hero({ lang }: { lang: Locale }) {
             </span>
           </motion.div>
 
-          <h1 className="mt-7 text-[2.6rem] font-extrabold leading-[1.15] tracking-tight text-white sm:text-6xl lg:text-7xl lg:leading-[1.1]">
+          <h1 className="mt-7 text-[2.6rem] font-extrabold leading-[1.15] tracking-tight text-fg sm:text-6xl lg:text-7xl lg:leading-[1.1]">
             {[c.h1a, c.h1b, c.h1c].map((line, k) => (
               <motion.span
                 key={k}
@@ -102,7 +102,7 @@ export function Hero({ lang }: { lang: Locale }) {
           </h1>
 
           <motion.p
-            className="mt-7 max-w-xl text-base leading-8 text-slate-400 sm:text-lg"
+            className="mt-7 max-w-xl text-base leading-8 text-muted sm:text-lg"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.55 }}
@@ -111,13 +111,13 @@ export function Hero({ lang }: { lang: Locale }) {
           </motion.p>
 
           <motion.div
-            className="mt-6 flex items-center gap-3 text-sm text-slate-300"
+            className="mt-6 flex items-center gap-3 text-sm text-fg-2"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.7 }}
           >
             <span>{c.experts}</span>
-            <span className="relative inline-flex h-9 min-w-48 items-center overflow-hidden rounded-lg border border-white/10 bg-white/[0.03] px-3">
+            <span className="relative inline-flex h-9 min-w-48 items-center overflow-hidden rounded-lg border border-line bg-fg/[0.03] px-3">
               <AnimatePresence mode="wait">
                 <motion.span
                   key={i}
@@ -153,14 +153,14 @@ export function Hero({ lang }: { lang: Locale }) {
               {["AG", "TG", "F", "T", "N"].map((a, k) => (
                 <span
                   key={a}
-                  className="grid size-9 place-items-center rounded-full border-2 border-ink-950 text-[10px] font-bold text-white"
+                  className="grid size-9 place-items-center rounded-full border-2 border-bg text-[10px] font-bold text-[#fff]"
                   style={{ background: ["#7c3aed", "#b8860b", "#2563eb", "#0f9d8a", "#ea580c"][k] }}
                 >
                   {a}
                 </span>
               ))}
             </div>
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-muted">
               <span className="text-gold-400">★★★★★</span>
               <br />
               {c.trust}
@@ -177,9 +177,9 @@ export function Hero({ lang }: { lang: Locale }) {
         >
           <motion.div style={{ rotateX: rx, rotateY: ry }} className="absolute inset-0 [transform-style:preserve-3d]">
             {/* rings */}
-            <div className="absolute inset-0 rounded-full border border-white/[0.06]" />
+            <div className="absolute inset-0 rounded-full border border-line" />
             <div className="absolute inset-[12%] rounded-full border border-dashed border-gold-500/20 animate-spin-slow" />
-            <div className="absolute inset-[24%] rounded-full border border-white/[0.08]" />
+            <div className="absolute inset-[24%] rounded-full border border-line" />
             <motion.div
               className="absolute inset-0"
               animate={{ rotate: 360 }}
@@ -207,10 +207,10 @@ export function Hero({ lang }: { lang: Locale }) {
           {/* floating cards */}
           <motion.div style={{ x: px, y: py }} className="absolute inset-0">
             <FloatCard className="top-[6%] -start-2 sm:-start-6" delay={1.1}>
-              <div className="flex items-center gap-2 text-[11px] text-slate-400">
+              <div className="flex items-center gap-2 text-[11px] text-muted">
                 <TrendingUp className="size-3.5 text-emerald-400" /> ERP · {lang === "ar" ? "الإيرادات" : "Revenue"}
               </div>
-              <div dir="ltr" className="mt-1 text-lg font-bold text-white rtl:text-right">+32.4%</div>
+              <div dir="ltr" className="mt-1 text-lg font-bold text-fg rtl:text-right">+32.4%</div>
               <svg viewBox="0 0 120 36" className="mt-1 h-8 w-32">
                 <defs>
                   <linearGradient id="g1" x1="0" x2="0" y1="0" y2="1">
@@ -228,29 +228,29 @@ export function Hero({ lang }: { lang: Locale }) {
                 <span className="grid size-7 place-items-center rounded-full bg-gold-500/15 text-gold-400">
                   <Bot className="size-4" />
                 </span>
-                <div className="text-[11px] text-slate-400">{lang === "ar" ? "المساعد الذكي" : "AI Assistant"}</div>
+                <div className="text-[11px] text-muted">{lang === "ar" ? "المساعد الذكي" : "AI Assistant"}</div>
               </div>
-              <div className="mt-2 max-w-44 rounded-xl rounded-ss-sm bg-white/[0.06] px-3 py-2 text-xs leading-5 text-slate-200">
+              <div className="mt-2 max-w-44 rounded-xl rounded-ss-sm bg-fg/[0.06] px-3 py-2 text-xs leading-5 text-fg-2">
                 {lang === "ar" ? "أبشر! حجزت لك الموعد الساعة ٤ العصر ✨" : "Done! Your appointment is booked for 4 PM ✨"}
               </div>
             </FloatCard>
 
             <FloatCard className="bottom-[4%] start-[2%]" delay={1.5}>
-              <div className="flex items-center gap-2 text-[11px] text-slate-400">
+              <div className="flex items-center gap-2 text-[11px] text-muted">
                 <CircleCheck className="size-3.5 text-emerald-400" />
                 {lang === "ar" ? "إقرار ضريبة القيمة المضافة" : "VAT return"}
               </div>
-              <div className="mt-1 text-sm font-semibold text-white">{lang === "ar" ? "تم التقديم بنجاح" : "Filed successfully"}</div>
-              <div className="mt-2 h-1.5 w-36 overflow-hidden rounded-full bg-white/10">
+              <div className="mt-1 text-sm font-semibold text-fg">{lang === "ar" ? "تم التقديم بنجاح" : "Filed successfully"}</div>
+              <div className="mt-2 h-1.5 w-36 overflow-hidden rounded-full bg-fg/10">
                 <motion.div className="h-full rounded-full bg-gradient-to-r from-emerald-400 to-gold-400" initial={{ width: 0 }} animate={{ width: "100%" }} transition={{ delay: 1.8, duration: 1.6 }} />
               </div>
             </FloatCard>
 
             <FloatCard className="bottom-[18%] -end-2 hidden sm:end-0 sm:block" delay={1.7}>
-              <div className="flex items-center gap-2 text-[11px] text-slate-400">
+              <div className="flex items-center gap-2 text-[11px] text-muted">
                 <Code2 className="size-3.5 text-sky-400" /> deploy.ts
               </div>
-              <pre dir="ltr" className="mt-1 font-mono text-[10px] leading-4 text-slate-300">
+              <pre dir="ltr" className="mt-1 font-mono text-[10px] leading-4 text-fg-2">
                 <span className="text-fuchsia-400">await</span> tijan.<span className="text-sky-300">ship</span>({"{"}
                 {"\n"}  quality: <span className="text-gold-300">&quot;world-class&quot;</span>
                 {"\n"}{"}"})
@@ -266,7 +266,7 @@ export function Hero({ lang }: { lang: Locale }) {
         animate={{ y: [0, 8, 0] }}
         transition={{ duration: 2, repeat: Infinity }}
       >
-        <div className="h-10 w-6 rounded-full border border-white/20 p-1">
+        <div className="h-10 w-6 rounded-full border border-line p-1">
           <div className="mx-auto h-2 w-1 rounded-full bg-gold-400" />
         </div>
       </motion.div>
@@ -277,7 +277,7 @@ export function Hero({ lang }: { lang: Locale }) {
 function FloatCard({ className, delay, children }: { className: string; delay: number; children: React.ReactNode }) {
   return (
     <motion.div
-      className={`absolute z-10 rounded-2xl glass p-3.5 shadow-2xl shadow-black/40 ${className}`}
+      className={`absolute z-10 rounded-2xl glass p-3.5 shadow-2xl shadow-[#0b1a2e]/10 dark:shadow-black/40 ${className}`}
       initial={{ opacity: 0, y: 20, scale: 0.9 }}
       animate={{ opacity: 1, y: [0, -10, 0], scale: 1 }}
       transition={{

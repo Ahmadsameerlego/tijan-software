@@ -15,7 +15,7 @@ export function Section({
 
 export function Eyebrow({ children }: { children: React.ReactNode }) {
   return (
-    <span className="inline-flex items-center gap-2 rounded-full border border-gold-500/25 bg-gold-500/[0.07] px-3.5 py-1.5 text-xs font-medium tracking-wide text-gold-300">
+    <span className="inline-flex items-center gap-2 rounded-full border border-gold-500/40 bg-[#0b1a2e] px-3.5 py-1.5 text-xs font-medium tracking-wide text-[#f7cf6b] shadow-sm dark:border-gold-500/25 dark:bg-gold-500/[0.07] dark:text-gold-300 dark:shadow-none">
       <span className="size-1.5 rounded-full bg-gold-400 shadow-[0_0_12px] shadow-gold-400" />
       {children}
     </span>
@@ -44,10 +44,10 @@ export function SectionHeading({
     >
       <Reveal className={clsx("max-w-3xl", center && "flex flex-col items-center")}>
         {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
-        <h2 className="mt-5 text-3xl font-bold leading-[1.25] text-white sm:text-5xl sm:leading-[1.2]">
+        <h2 className="mt-5 text-3xl font-bold leading-[1.25] text-fg sm:text-5xl sm:leading-[1.2]">
           {title}
         </h2>
-        {body && <p className="mt-5 text-base leading-8 text-slate-400 sm:text-lg">{body}</p>}
+        {body && <p className="mt-5 text-base leading-8 text-muted sm:text-lg">{body}</p>}
       </Reveal>
       {action && <Reveal delay={0.1}>{action}</Reveal>}
     </div>

@@ -18,7 +18,7 @@ export function WorkGrid({ projects, filters, lang }: { projects: Project[]; fil
             onClick={() => setF(x.id)}
             className={clsx(
               "relative rounded-full px-5 py-2.5 text-sm transition-colors",
-              f === x.id ? "text-ink-950" : "border border-white/10 text-slate-300 hover:border-gold-500/40 hover:text-white",
+              f === x.id ? "text-ink-950" : "border border-line text-fg-2 hover:border-gold-500/40 hover:text-fg",
             )}
           >
             {f === x.id && <motion.span layoutId="pill" className="absolute inset-0 rounded-full bg-gold-500" transition={{ type: "spring", bounce: 0.2, duration: 0.5 }} />}

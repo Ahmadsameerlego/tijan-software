@@ -7,7 +7,7 @@ export default function NotFound() {
       <div>
         <Image src="/brand/crown.png" alt="" width={393} height={295} className="mx-auto w-28 opacity-80" />
         <h1 className="mt-8 font-display text-7xl font-black text-gold-gradient">404</h1>
-        <p className="mt-4 text-slate-400">الصفحة غير موجودة · Page not found</p>
+        <p className="mt-4 text-muted">الصفحة غير موجودة · Page not found</p>
         <Link href="/ar" className="mt-8 inline-block rounded-full bg-gold-500 px-6 py-3 text-sm font-semibold text-ink-950">الرئيسية · Home</Link>
       </div>
     </section>

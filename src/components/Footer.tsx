@@ -18,19 +18,19 @@ export function Footer({ lang }: { lang: Locale }) {
   };
 
   return (
-    <footer className="relative overflow-hidden border-t border-white/[0.06] bg-ink-950">
+    <footer className="theme-dark relative overflow-hidden border-t border-line bg-bg">
       <div className="pointer-events-none absolute inset-x-0 -top-40 mx-auto h-80 max-w-3xl rounded-full bg-gold-500/10 blur-[120px]" />
       <div className="relative mx-auto max-w-7xl px-5 pb-10 pt-20 sm:px-8">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <Logo lang={lang} />
-            <p className="mt-6 max-w-sm text-sm leading-7 text-slate-400">{brand.description[lang]}</p>
+            <p className="mt-6 max-w-sm text-sm leading-7 text-muted">{brand.description[lang]}</p>
             <div className="mt-6 flex flex-wrap gap-2">
               {contact.socials.map((s) => (
                 <a
                   key={s.name}
                   href={s.href}
-                  className="rounded-full border border-white/10 px-3.5 py-1.5 text-xs text-slate-300 transition-colors hover:border-gold-500/50 hover:text-gold-300"
+                  className="rounded-full border border-line px-3.5 py-1.5 text-xs text-fg-2 transition-colors hover:border-gold-500/50 hover:text-gold-300"
                 >
                   {s.name}
                 </a>
@@ -39,11 +39,11 @@ export function Footer({ lang }: { lang: Locale }) {
           </div>
 
           <div className="lg:col-span-3">
-            <h3 className="text-sm font-semibold text-white">{t.services}</h3>
+            <h3 className="text-sm font-semibold text-fg">{t.services}</h3>
             <ul className="mt-5 space-y-3">
               {services.map((s) => (
                 <li key={s.slug}>
-                  <Link href={href(lang, `/services/${s.slug}`)} className="text-sm text-slate-400 transition-colors hover:text-gold-300">
+                  <Link href={href(lang, `/services/${s.slug}`)} className="text-sm text-muted transition-colors hover:text-gold-300">
                     {s.title[lang]}
                   </Link>
                 </li>
@@ -52,11 +52,11 @@ export function Footer({ lang }: { lang: Locale }) {
           </div>
 
           <div className="lg:col-span-2">
-            <h3 className="text-sm font-semibold text-white">{t.company}</h3>
+            <h3 className="text-sm font-semibold text-fg">{t.company}</h3>
             <ul className="mt-5 space-y-3">
               {(["about", "work", "contact"] as const).map((k) => (
                 <li key={k}>
-                  <Link href={href(lang, `/${k}`)} className="text-sm text-slate-400 transition-colors hover:text-gold-300">
+                  <Link href={href(lang, `/${k}`)} className="text-sm text-muted transition-colors hover:text-gold-300">
                     {ui.nav[k][lang]}
                   </Link>
                 </li>
@@ -65,8 +65,8 @@ export function Footer({ lang }: { lang: Locale }) {
           </div>
 
           <div className="lg:col-span-3">
-            <h3 className="text-sm font-semibold text-white">{t.reach}</h3>
-            <ul className="mt-5 space-y-4 text-sm text-slate-400">
+            <h3 className="text-sm font-semibold text-fg">{t.reach}</h3>
+            <ul className="mt-5 space-y-4 text-sm text-muted">
               <li className="flex gap-3">
                 <Mail className="mt-0.5 size-4 shrink-0 text-gold-400" />
                 <a href={`mailto:${contact.email}`} className="hover:text-gold-300">{contact.email}</a>
@@ -83,16 +83,16 @@ export function Footer({ lang }: { lang: Locale }) {
           </div>
         </div>
 
-        <div className="mt-16 select-none text-center font-display text-[18vw] font-black leading-none tracking-tight text-white/[0.025] lg:text-[200px]">
+        <div className="mt-16 select-none text-center font-display text-[18vw] font-black leading-none tracking-tight text-fg/[0.025] lg:text-[200px]">
           {lang === "ar" ? "تيجان" : "TIJAN"}
         </div>
 
-        <div className="mt-6 flex flex-col items-center justify-between gap-4 border-t border-white/[0.06] pt-8 text-xs text-slate-500 sm:flex-row">
+        <div className="mt-6 flex flex-col items-center justify-between gap-4 border-t border-line pt-8 text-xs text-subtle sm:flex-row">
           <p>© {year} {brand.name[lang]}. {t.rights}. · {contact.cr[lang]}</p>
           <p className="text-gold-500/70">{t.vision}</p>
           <div className="flex gap-5">
-            <a href="#" className="hover:text-slate-300">{t.privacy}</a>
-            <a href="#" className="hover:text-slate-300">{t.terms}</a>
+            <a href="#" className="hover:text-fg-2">{t.privacy}</a>
+            <a href="#" className="hover:text-fg-2">{t.terms}</a>
           </div>
         </div>
       </div>

@@ -9,6 +9,7 @@ import clsx from "clsx";
 import { Logo } from "./Logo";
 import { Icon } from "./Icon";
 import { Button } from "./Button";
+import { ThemeToggle } from "./ThemeToggle";
 import { href, ui, type Locale } from "@/lib/i18n";
 import { services } from "@/content/services";
 
@@ -54,7 +55,7 @@ export function Navbar({ lang }: { lang: Locale }) {
         className={clsx(
           "mx-auto mt-3 flex max-w-7xl items-center justify-between rounded-2xl px-4 py-3 transition-all duration-500 sm:px-6",
           scrolled || open
-            ? "mx-3 border border-white/[0.08] bg-ink-900/75 shadow-2xl shadow-black/40 backdrop-blur-xl sm:mx-auto"
+            ? "mx-3 border border-line bg-surface/75 shadow-2xl shadow-[#0b1a2e]/10 dark:shadow-black/40 backdrop-blur-xl sm:mx-auto"
             : "border border-transparent",
         )}
       >
@@ -69,7 +70,7 @@ export function Navbar({ lang }: { lang: Locale }) {
                 href={l.href}
                 className={clsx(
                   "flex items-center gap-1 rounded-full px-4 py-2 text-sm transition-colors",
-                  isActive(l.href) ? "text-gold-300" : "text-slate-300 hover:text-white",
+                  isActive(l.href) ? "text-gold-300" : "text-fg-2 hover:text-fg",
                 )}
               >
                 {l.label}
@@ -85,19 +86,19 @@ export function Navbar({ lang }: { lang: Locale }) {
                       transition={{ duration: 0.2 }}
                       className="absolute top-full start-1/2 w-[640px] -translate-x-1/2 pt-4 rtl:translate-x-1/2"
                     >
-                      <div className="grid grid-cols-2 gap-1 rounded-2xl border border-white/10 bg-ink-900/95 p-3 shadow-2xl shadow-black/60 backdrop-blur-xl">
+                      <div className="grid grid-cols-2 gap-1 rounded-2xl border border-line bg-surface/95 p-3 shadow-2xl shadow-[#0b1a2e]/15 dark:shadow-black/60 backdrop-blur-xl">
                         {services.map((s) => (
                           <Link
                             key={s.slug}
                             href={href(lang, `/services/${s.slug}`)}
-                            className="group flex gap-3 rounded-xl p-3 transition-colors hover:bg-white/[0.04]"
+                            className="group flex gap-3 rounded-xl p-3 transition-colors hover:bg-fg/[0.04]"
                           >
                             <span className="grid size-10 shrink-0 place-items-center rounded-lg border border-gold-500/20 bg-gold-500/10 text-gold-400 transition-colors group-hover:bg-gold-500 group-hover:text-ink-950">
                               <Icon name={s.icon} className="size-5" />
                             </span>
                             <span>
-                              <span className="block text-sm font-semibold text-white">{s.title[lang]}</span>
-                              <span className="mt-1 line-clamp-2 block text-xs leading-5 text-slate-400">{s.short[lang]}</span>
+                              <span className="block text-sm font-semibold text-fg">{s.title[lang]}</span>
+                              <span className="mt-1 line-clamp-2 block text-xs leading-5 text-muted">{s.short[lang]}</span>
                             </span>
                           </Link>
                         ))}
@@ -111,9 +112,10 @@ export function Navbar({ lang }: { lang: Locale }) {
         </nav>
 
         <div className="flex items-center gap-2">
+          <ThemeToggle lang={lang} />
           <Link
             href={switchHref}
-            className="flex items-center gap-1.5 rounded-full border border-white/10 px-3 py-2 text-xs text-slate-300 transition-colors hover:border-gold-500/40 hover:text-white"
+            className="flex items-center gap-1.5 rounded-full border border-line px-3 py-2 text-xs text-fg-2 transition-colors hover:border-gold-500/40 hover:text-fg"
           >
             <Globe className="size-3.5" />
             {ui.nav.switchLang[lang]}
@@ -125,7 +127,7 @@ export function Navbar({ lang }: { lang: Locale }) {
           </div>
           <button
             onClick={() => setOpen((v) => !v)}
-            className="grid size-10 place-items-center rounded-full border border-white/10 text-white lg:hidden"
+            className="grid size-10 place-items-center rounded-full border border-line text-fg lg:hidden"
             aria-label="Menu"
           >
             {open ? <X className="size-5" /> : <Menu className="size-5" />}
@@ -139,7 +141,7 @@ export function Navbar({ lang }: { lang: Locale }) {
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
-            className="mx-3 mt-2 max-h-[80vh] overflow-y-auto rounded-2xl border border-white/10 bg-ink-900/95 p-4 backdrop-blur-xl lg:hidden"
+            className="mx-3 mt-2 max-h-[80vh] overflow-y-auto rounded-2xl border border-line bg-surface/95 p-4 backdrop-blur-xl lg:hidden"
           >
             {links.map((l, i) => (
               <motion.div key={l.href} initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.05 }}>
@@ -147,16 +149,16 @@ export function Navbar({ lang }: { lang: Locale }) {
                   href={l.href}
                   className={clsx(
                     "block rounded-xl px-4 py-3 text-lg font-medium",
-                    isActive(l.href) ? "bg-gold-500/10 text-gold-300" : "text-white",
+                    isActive(l.href) ? "bg-gold-500/10 text-gold-300" : "text-fg",
                   )}
                 >
                   {l.label}
                 </Link>
               </motion.div>
             ))}
-            <div className="mt-2 grid grid-cols-2 gap-2 border-t border-white/10 pt-4">
+            <div className="mt-2 grid grid-cols-2 gap-2 border-t border-line pt-4">
               {services.map((s) => (
-                <Link key={s.slug} href={href(lang, `/services/${s.slug}`)} className="flex items-center gap-2 rounded-lg p-2 text-xs text-slate-300">
+                <Link key={s.slug} href={href(lang, `/services/${s.slug}`)} className="flex items-center gap-2 rounded-lg p-2 text-xs text-fg-2">
                   <Icon name={s.icon} className="size-4 text-gold-400" />
                   {s.title[lang]}
                 </Link>
