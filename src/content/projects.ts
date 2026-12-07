@@ -1,5 +1,6 @@
 import type { T } from "@/lib/i18n";
 import { showcaseProjects } from "./projects-showcase";
+import { abbasProject } from "./project-abbas";
 
 // NOTE: mock case studies. Replace with real project data and screenshots.
 
@@ -29,7 +30,7 @@ export type Project = {
   tagline?: T;
   logo?: string;
   ink?: string;
-  layout?: "tour" | "luxury" | "erp" | "showcase";
+  layout?: "tour" | "luxury" | "erp" | "showcase" | "dual";
   /** showcase layout: hero style and signature section */
   hero?: "scene" | "stack" | "control";
   signature?: "chat" | "evm" | "route" | "search" | "twoSides" | "checkout";
@@ -278,6 +279,7 @@ export const projects: Project[] = [
     },
     tech: ["Laravel", "MySQL", "React", "Claude API", "OpenAI API"],
   },
+  abbasProject,
   ...showcaseProjects,
   {
     slug: "tail",
@@ -315,44 +317,6 @@ export const projects: Project[] = [
       { value: "x3", label: { ar: "نمو الحجوزات", en: "Booking growth" } },
     ],
     tech: ["Flutter", "Firebase", "Node.js", "HubSpot"],
-  },
-  {
-    slug: "abbas-group",
-    name: { ar: "مجموعة عباس", en: "Abbas Group" },
-    initials: "AG",
-    category: { ar: "نظام ERP لمجموعة قابضة", en: "Group-wide ERP" },
-    services: ["erp", "automation", "financial-consulting"],
-    year: "2024",
-    platforms: ["Web", "Mobile"],
-    color: "#7c3aed",
-    accent: "#c4b5fd",
-    mock: "dashboard",
-    featured: true,
-    summary: {
-      ar: "نظام ERP موحد لمجموعة قابضة تضم خمس شركات في المقاولات والتجارة والعقار، مع لوحة تنفيذية لحظية لمجلس الإدارة.",
-      en: "A unified ERP for a holding group of five companies across contracting, trading and real estate, with a live executive board dashboard.",
-    },
-    challenge: {
-      ar: "خمس شركات بخمسة أنظمة مختلفة وجداول Excel، وتقارير المجموعة تستغرق أسبوعًا لإعدادها.",
-      en: "Five companies on five different systems and spreadsheets; group reports took a week to prepare.",
-    },
-    solution: {
-      ar: "ERP متعدد الشركات بدليل حسابات موحد، توحيد قوائم مالية آلي، ودورات موافقة رقمية، مع إعادة هيكلة مالية بالكامل من فريق الاستشارات.",
-      en: "A multi-company ERP with a unified chart of accounts, automatic consolidation and digital approvals, plus a full financial restructuring by our consulting team.",
-    },
-    features: [
-      { ar: "تعدد الشركات والعملات", en: "Multi-company, multi-currency" },
-      { ar: "توحيد القوائم المالية", en: "Financial consolidation" },
-      { ar: "إدارة المشاريع والمقاولات", en: "Project & contract management" },
-      { ar: "موافقات رقمية", en: "Digital approvals" },
-      { ar: "لوحة تنفيذية", en: "Executive dashboard" },
-    ],
-    results: [
-      { value: "5", label: { ar: "شركات في نظام واحد", en: "Companies, one system" } },
-      { value: "5 min", label: { ar: "تقارير المجموعة بدل أسبوع", en: "Group reports, down from a week" } },
-      { value: "-40%", label: { ar: "تكاليف تشغيلية", en: "Operating costs" } },
-    ],
-    tech: ["Odoo", "Python", "PostgreSQL", "Power BI"],
   },
   {
     slug: "nakhla-logistics",

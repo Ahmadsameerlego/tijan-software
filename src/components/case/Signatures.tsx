@@ -180,3 +180,82 @@ export function StepFlow({ steps, color, url }: { steps: { src: string; title: s
     </div>
   );
 }
+
+/** Step list beside a phone; the phone shows the selected step (auto-advances until clicked). */
+export function PhoneSteps({ steps, color, ink }: { steps: { src: string; title: string; body: string }[]; color: string; ink: string }) {
+  const [i, setI] = useState(0);
+  const [auto, setAuto] = useState(true);
+  useEffect(() => {
+    if (!auto) return;
+    const t = setInterval(() => setI((v) => (v + 1) % steps.length), 3800);
+    return () => clearInterval(t);
+  }, [auto, steps.length]);
+  return (
+    <div className="grid items-center gap-12 md:grid-cols-[1fr_300px] lg:gap-20">
+      <ol className="space-y-3">
+        {steps.map((s, k) => (
+          <li key={s.src}>
+            <button
+              onClick={() => {
+                setI(k);
+                setAuto(false);
+              }}
+              className={clsx("relative flex w-full items-start gap-4 overflow-hidden rounded-2xl border p-4 text-start transition-all sm:p-5", k === i ? "border-transparent bg-surface shadow-xl" : "border-line hover:bg-surface/60")}
+            >
+              <span className="grid size-10 shrink-0 place-items-center rounded-full font-display font-bold" style={k <= i ? { background: color, color: ink } : undefined}>
+                {k + 1}
+              </span>
+              <span>
+                <span className={clsx("block text-lg font-bold", k === i ? "text-fg" : "text-muted")}>{s.title}</span>
+                {k === i && <span className="mt-1 block leading-7 text-muted">{s.body}</span>}
+              </span>
+              {k === i && auto && (
+                <motion.span key={`b${i}`} className="absolute bottom-0 start-0 h-0.5" style={{ background: color }} initial={{ width: 0 }} animate={{ width: "100%" }} transition={{ duration: 3.8, ease: "linear" }} />
+              )}
+            </button>
+          </li>
+        ))}
+      </ol>
+      <div className="relative mx-auto w-[270px]">
+        <div className="absolute -inset-10 rounded-full blur-3xl" style={{ background: `${color}40` }} />
+        <div className="relative aspect-[739/1600] overflow-hidden rounded-[2.4rem] border-[7px] border-[#151310] bg-white shadow-2xl shadow-black/40">
+          <AnimatePresence initial={false}>
+            <motion.div key={i} className="absolute inset-0" initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -30 }} transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}>
+              <Image src={steps[i].src} alt={steps[i].title} fill sizes="270px" className="object-cover object-top" />
+            </motion.div>
+          </AnimatePresence>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/** Flips the hero between the two brands the platform serves. */
+export function BrandSwitch({ brands }: { brands: { name: string; country: string; facts: string[]; bg: string; fg: string }[] }) {
+  const [i, setI] = useState(0);
+  useEffect(() => {
+    const t = setInterval(() => setI((v) => (v + 1) % brands.length), 3200);
+    return () => clearInterval(t);
+  }, [brands.length]);
+  const b = brands[i];
+  return (
+    <div className="inline-flex flex-col items-center gap-4">
+      <div className="relative inline-flex rounded-full border border-white/15 bg-white/5 p-1">
+        {brands.map((x, k) => (
+          <button key={x.name} onClick={() => setI(k)} className="relative rounded-full px-6 py-2 text-sm font-bold">
+            {k === i && <motion.span layoutId="brand-pill" className="absolute inset-0 rounded-full" style={{ background: x.bg }} transition={{ type: "spring", bounce: 0.2, duration: 0.5 }} />}
+            <span className="relative" style={{ color: k === i ? x.fg : "rgba(255,255,255,.6)" }}>{x.name}</span>
+          </button>
+        ))}
+      </div>
+      <AnimatePresence mode="wait">
+        <motion.div key={i} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} className="flex flex-wrap justify-center gap-2">
+          <span className="rounded-full border border-white/15 px-3 py-1 text-xs text-white/80">{b.country}</span>
+          {b.facts.map((f) => (
+            <span key={f} dir="ltr" className="rounded-full border border-white/15 px-3 py-1 text-xs text-white/80">{f}</span>
+          ))}
+        </motion.div>
+      </AnimatePresence>
+    </div>
+  );
+}

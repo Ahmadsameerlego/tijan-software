@@ -119,11 +119,11 @@ export const process: { title: T; body: T }[] = [
 export const testimonials: { quote: T; name: T; role: T }[] = [
   {
     quote: {
-      ar: "نظام ERP الذي بنته تيجان وحّد عمليات شركاتنا الخمس في منصة واحدة. أصبحت التقارير التي كانت تأخذ أسبوعًا جاهزة خلال دقائق.",
-      en: "The ERP Tijan built unified the operations of our five companies on one platform. Reports that took a week are now ready in minutes.",
+      ar: "منصة واحدة بتشغّل علامتينا في مصر والسعودية: العميل بيعرف سعر مطبخه ويحجز معاينة من التطبيق، وإحنا بنتابع المبيعات والمشاريع من لوحة واحدة.",
+      en: "One platform runs both our brands in Egypt and Saudi Arabia: customers price their kitchen and book an inspection in the app, and we follow sales and projects from one dashboard.",
     },
-    name: { ar: "م. خالد العباس", en: "Eng. Khalid Al-Abbas" },
-    role: { ar: "الرئيس التنفيذي، مجموعة عباس", en: "CEO, Abbas Group" },
+    name: { ar: "إدارة مجموعة عباس", en: "Abbas Group management" },
+    role: { ar: "بيتك وتيجان", en: "Betak & Tijan" },
   },
   {
     quote: {
