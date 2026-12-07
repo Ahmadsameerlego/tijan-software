@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import Script from "next/script";
 import { Alexandria, IBM_Plex_Sans_Arabic } from "next/font/google";
 import "../globals.css";
 import { Navbar } from "@/components/Navbar";
@@ -40,16 +41,12 @@ export default async function LangLayout({ children, params }: LayoutProps<"/[la
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
   return (
-    <html lang={lang} dir={dir(lang)} className={`${display.variable} ${body.variable}`} suppressHydrationWarning>
-      <head>
-        {/* apply saved theme before first paint (light is the default) */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `try{if(localStorage.getItem("tijan-theme")==="dark")document.documentElement.classList.add("dark")}catch(e){}`,
-          }}
-        />
-      </head>
+    <html lang={lang} dir={dir(lang)} className={`${display.variable} ${body.variable}`} data-scroll-behavior="smooth" suppressHydrationWarning>
       <body className="noise min-h-screen overflow-x-hidden">
+        {/* apply saved theme before hydration (light is the default) */}
+        <Script id="theme-init" strategy="beforeInteractive">
+          {`try{if(localStorage.getItem("tijan-theme")==="dark")document.documentElement.classList.add("dark")}catch(e){}`}
+        </Script>
         <Navbar lang={lang} />
         <main>{children}</main>
         <Footer lang={lang} />
