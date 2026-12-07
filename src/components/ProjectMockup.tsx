@@ -155,6 +155,12 @@ function Browser({ p, lang }: { p: Project; lang: Locale }) {
 /** Cover built from the project's real screenshots. */
 function RealCover({ p }: { p: Project; lang: Locale }) {
   const g = p.gallery!;
+  if (p.cover)
+    return (
+      <div className="relative h-full w-full overflow-hidden" style={{ background: p.ink }}>
+        <Image src={p.cover} alt="" fill sizes="600px" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+      </div>
+    );
   const phones = g.app.length >= 3 ? [g.app[1], g.app[g.app.length > 5 ? 5 : 2], g.app[3]] : [];
   const bg = `radial-gradient(120% 90% at 80% 0%, ${p.color}66, transparent 55%), radial-gradient(90% 80% at 0% 100%, ${p.color}40, transparent 60%), ${p.ink ?? "#0f1b3d"}`;
   return (

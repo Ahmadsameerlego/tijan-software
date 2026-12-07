@@ -68,7 +68,7 @@ export function ErpCaseStudy({ p, lang }: { p: Project; lang: Locale }) {
               {ar ? "اختار أي موديول وشوف شاشته الحقيقية من النظام." : "Pick any module to see its real screen from the system."}
             </p>
           </Reveal>
-          <ModuleExplorer modules={modules} color={p.color} />
+          <ModuleExplorer modules={modules} color={p.color} url="business.tibragold.com" />
         </div>
       </section>
 

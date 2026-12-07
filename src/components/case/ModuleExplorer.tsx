@@ -7,7 +7,7 @@ import clsx from "clsx";
 type Mod = { src: string; title: string; body: string };
 
 /** Clickable list of ERP modules; the screen on the side swaps to the selected one (auto-advances until clicked). */
-export function ModuleExplorer({ modules, color }: { modules: Mod[]; color: string }) {
+export function ModuleExplorer({ modules, color, url, fit = "cover" }: { modules: Mod[]; color: string; url?: string; fit?: "cover" | "contain" }) {
   const [i, setI] = useState(0);
   const [auto, setAuto] = useState(true);
   useEffect(() => {
@@ -58,7 +58,7 @@ export function ModuleExplorer({ modules, color }: { modules: Mod[]; color: stri
             <span className="size-2.5 rounded-full bg-[#ff5f57]" />
             <span className="size-2.5 rounded-full bg-[#febc2e]" />
             <span className="size-2.5 rounded-full bg-[#28c840]" />
-            <span className="mx-auto rounded-md bg-white/5 px-10 py-0.5 text-[10px] text-white/50">business.tibragold.com</span>
+            {url && <span className="mx-auto rounded-md bg-white/5 px-10 py-0.5 text-[10px] text-white/50">{url}</span>}
           </div>
           <div className="relative aspect-[2000/1080] bg-white">
             <AnimatePresence initial={false}>
@@ -70,7 +70,7 @@ export function ModuleExplorer({ modules, color }: { modules: Mod[]; color: stri
                 exit={{ opacity: 0, x: -30 }}
                 transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
               >
-                <Image src={modules[i].src} alt={modules[i].title} fill sizes="(min-width: 1024px) 900px, 100vw" className="object-cover object-top" />
+                <Image src={modules[i].src} alt={modules[i].title} fill sizes="(min-width: 1024px) 900px, 100vw" className={fit === "contain" ? "object-contain" : "object-cover object-top"} />
               </motion.div>
             </AnimatePresence>
           </div>

@@ -15,6 +15,7 @@ import { getService } from "@/content/services";
 import { RealCaseStudy } from "@/components/case/RealCaseStudy";
 import { GoldCaseStudy } from "@/components/case/GoldCaseStudy";
 import { ErpCaseStudy } from "@/components/case/ErpCaseStudy";
+import { ShowcaseCaseStudy } from "@/components/case/ShowcaseCaseStudy";
 
 export const dynamicParams = false;
 
@@ -36,6 +37,7 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/work/[s
   if (p.real && p.gallery) {
     if (p.layout === "luxury") return <GoldCaseStudy p={p} lang={lang} />;
     if (p.layout === "erp") return <ErpCaseStudy p={p} lang={lang} />;
+    if (p.layout === "showcase") return <ShowcaseCaseStudy p={p} lang={lang} />;
     return <RealCaseStudy p={p} lang={lang} />;
   }
   const ar = lang === "ar";

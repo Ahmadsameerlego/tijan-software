@@ -1,4 +1,5 @@
 import type { T } from "@/lib/i18n";
+import { showcaseProjects } from "./projects-showcase";
 
 // NOTE: mock case studies. Replace with real project data and screenshots.
 
@@ -28,7 +29,14 @@ export type Project = {
   tagline?: T;
   logo?: string;
   ink?: string;
-  layout?: "tour" | "luxury" | "erp";
+  layout?: "tour" | "luxury" | "erp" | "showcase";
+  /** showcase layout: hero style and signature section */
+  hero?: "scene" | "stack" | "control";
+  signature?: "chat" | "evm" | "route" | "search" | "twoSides" | "checkout";
+  /** a ready-made mockup image used as the full-bleed card cover */
+  cover?: string;
+  /** domain shown in browser frames */
+  url?: string;
   problemTitle?: T;
   solutionTitle?: T;
   scattered?: { ar: string[]; en: string[] };
@@ -270,6 +278,7 @@ export const projects: Project[] = [
     },
     tech: ["Laravel", "MySQL", "React", "Claude API", "OpenAI API"],
   },
+  ...showcaseProjects,
   {
     slug: "tail",
     name: { ar: "تيل", en: "Tail" },

@@ -40,7 +40,7 @@ export function LinkButtons({ p, lang, primaryFirst = true }: { p: Project; lang
                 ? "inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold shadow-lg transition-transform hover:-translate-y-0.5"
                 : "inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10"
             }
-            style={i === 0 && primaryFirst ? { background: p.color, color: p.layout === "tour" ? "#fff" : "#0d0b07" } : undefined}
+            style={i === 0 && primaryFirst ? { background: p.color, color: p.layout === "luxury" || p.layout === "erp" ? "#0d0b07" : "#fff" } : undefined}
           >
             <l.icon className="size-4" />
             {l.label}
@@ -122,7 +122,7 @@ export function ProblemSolution({ p, lang }: { p: Project; lang: Locale }) {
           className="theme-dark relative overflow-hidden rounded-[2rem] p-8 sm:p-12"
           style={{ background: `radial-gradient(80% 80% at 100% 0%, ${p.color}55, transparent 60%), ${p.ink ?? "#0b1530"}` }}
         >
-          <span className="inline-flex rounded-full px-3.5 py-1.5 text-xs font-semibold" style={{ background: p.color, color: p.layout === "tour" ? "#fff" : "#0d0b07" }}>
+          <span className="inline-flex rounded-full px-3.5 py-1.5 text-xs font-semibold" style={{ background: p.color, color: p.layout === "luxury" || p.layout === "erp" ? "#0d0b07" : "#fff" }}>
             {ar ? "اللي عملناه" : "What we built"}
           </span>
           <h2 className="mt-6 text-3xl font-bold text-fg sm:text-4xl">{p.solutionTitle?.[lang] ?? (ar ? "الحل" : "The solution")}</h2>
@@ -191,7 +191,9 @@ export function ShippedAndStack({ p, lang }: { p: Project; lang: Locale }) {
 }
 
 export function MoreProjects({ p, lang }: { p: Project; lang: Locale }) {
-  const others = projects.filter((x) => x.slug !== p.slug && x.real).concat(projects.filter((x) => !x.real)).slice(0, 2);
+  const real = projects.filter((x) => x.real);
+  const at = real.findIndex((x) => x.slug === p.slug);
+  const others = [...real.slice(at + 1), ...real.slice(0, at)].slice(0, 2);
   return (
     <section className="pb-8">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
