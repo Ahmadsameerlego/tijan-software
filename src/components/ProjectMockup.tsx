@@ -152,33 +152,40 @@ function Browser({ p, lang }: { p: Project; lang: Locale }) {
   );
 }
 
-/** Cover built from the project's real screenshots: website behind, phones in front. */
+/** Cover built from the project's real screenshots. */
 function RealCover({ p }: { p: Project; lang: Locale }) {
   const g = p.gallery!;
-  const phones = [g.app[1], g.app[5], g.app[3]].filter(Boolean);
+  const phones = g.app.length >= 3 ? [g.app[1], g.app[g.app.length > 5 ? 5 : 2], g.app[3]] : [];
+  const bg = `radial-gradient(120% 90% at 80% 0%, ${p.color}66, transparent 55%), radial-gradient(90% 80% at 0% 100%, ${p.color}40, transparent 60%), ${p.ink ?? "#0f1b3d"}`;
   return (
-    <div
-      className="relative h-full w-full overflow-hidden"
-      style={{ background: `radial-gradient(120% 90% at 80% 0%, ${p.color}66, transparent 55%), radial-gradient(90% 80% at 0% 100%, ${p.color}40, transparent 60%), #0f1b3d` }}
-    >
+    <div className="relative h-full w-full overflow-hidden" style={{ background: bg }}>
       <div className="absolute inset-0 bg-grid opacity-30" />
       {g.web[0] && (
-        <div className="absolute inset-x-[6%] top-[10%] overflow-hidden rounded-xl border border-white/10 shadow-2xl shadow-black/50 transition-transform duration-700 group-hover:-translate-y-1">
+        <div className={`absolute overflow-hidden rounded-xl border border-white/10 shadow-2xl shadow-black/50 transition-transform duration-700 group-hover:-translate-y-1 ${phones.length ? "inset-x-[6%] top-[10%]" : "inset-x-[8%] top-[12%]"}`}>
           <div className="relative aspect-[2000/1078]">
             <Image src={g.web[0].src} alt="" fill sizes="600px" className="object-cover object-top" />
           </div>
         </div>
       )}
-      <div className="absolute inset-x-0 bottom-0 flex items-end justify-center gap-3">
-        {phones.map((ph, i) => (
-          <div
-            key={ph.src}
-            className={`relative aspect-[266/592] w-[22%] overflow-hidden rounded-[1.3rem] border-4 border-[#161d2b] shadow-2xl shadow-black/60 transition-transform duration-700 ${i === 1 ? "z-10 translate-y-[12%] group-hover:translate-y-[8%]" : "translate-y-[30%] group-hover:translate-y-[24%]"}`}
-          >
-            <Image src={ph.src} alt="" fill sizes="200px" className="object-cover object-top" />
+      {!phones.length && g.web[1] && (
+        <div className="absolute end-[4%] top-[42%] w-[46%] overflow-hidden rounded-lg border border-white/10 shadow-2xl shadow-black/60 transition-transform duration-700 group-hover:-translate-y-2">
+          <div className="relative aspect-[2000/1078]">
+            <Image src={g.web[g.web.length - 1].src} alt="" fill sizes="300px" className="object-cover object-top" />
           </div>
-        ))}
-      </div>
+        </div>
+      )}
+      {phones.length > 0 && (
+        <div className={`absolute inset-x-0 flex items-end justify-center gap-3 ${g.web[0] ? "bottom-0" : "bottom-0 top-[8%]"}`}>
+          {phones.map((ph, i) => (
+            <div
+              key={ph.src + i}
+              className={`relative aspect-[266/592] overflow-hidden rounded-[1.3rem] border-4 border-[#161d2b] shadow-2xl shadow-black/60 transition-transform duration-700 ${g.web[0] ? "w-[22%]" : "w-[27%]"} ${i === 1 ? "z-10 translate-y-[12%] group-hover:translate-y-[8%]" : "translate-y-[30%] group-hover:translate-y-[24%]"}`}
+            >
+              <Image src={ph.src} alt="" fill sizes="200px" className="object-cover object-top" />
+            </div>
+          ))}
+        </div>
+      )}
     </div>
   );
 }

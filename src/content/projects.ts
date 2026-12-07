@@ -27,11 +27,16 @@ export type Project = {
   country?: T;
   tagline?: T;
   logo?: string;
-  links?: { web?: string; ios?: string; android?: string };
+  ink?: string;
+  layout?: "tour" | "luxury" | "erp";
+  problemTitle?: T;
+  solutionTitle?: T;
+  scattered?: { ar: string[]; en: string[] };
+  links?: { web?: string; ios?: string; android?: string; iosSoon?: boolean };
   moreResults?: { value: string; label: T }[];
   gallery?: {
     app: { src: string; title: T; body: T }[];
-    web: { src: string; title: T }[];
+    web: { src: string; title: T; body?: T }[];
   };
 };
 
@@ -49,6 +54,14 @@ export const projects: Project[] = [
     mock: "mobile",
     featured: true,
     real: true,
+    layout: "tour",
+    ink: "#0b1530",
+    problemTitle: { ar: "سوق ضخم… ومشتت", en: "A huge market… scattered" },
+    solutionTitle: { ar: "كل السوق في مكان واحد", en: "The whole market in one place" },
+    scattered: {
+      ar: ["صفحات فيسبوك", "جروبات واتساب", "مكالمات", "زيارات للمعارض", "أسعار مش واضحة", "مستعمل من غير ضمان"],
+      en: ["Facebook pages", "WhatsApp groups", "Phone calls", "Showroom visits", "Unclear pricing", "Used, no guarantee"],
+    },
     client: { ar: "محمود نبيل", en: "Mahmoud Nabil" },
     country: { ar: "مصر", en: "Egypt" },
     tagline: { ar: "دوّر. قارن. قرّر.", en: "Search. Compare. Decide." },
@@ -109,41 +122,153 @@ export const projects: Project[] = [
   },
   {
     slug: "tibra-gold",
-    name: { ar: "تبرة جولد", en: "Tibra Gold" },
+    name: { ar: "تبرا جولد", en: "Tibra Gold" },
     initials: "TG",
-    category: { ar: "منصة تداول وتجارة ذهب", en: "Gold trading & e-commerce" },
-    services: ["web-mobile", "erp"],
-    year: "2025",
-    platforms: ["iOS", "Android", "Web"],
-    color: "#b8860b",
-    accent: "#f7cf6b",
+    category: { ar: "كل محلات الدهب في صاغتك", en: "Every gold shop in your souq" },
+    services: ["web-mobile", "ai"],
+    year: "2026",
+    platforms: ["Android", "iOS", "Web"],
+    color: "#d4a537",
+    accent: "#f0cf7a",
+    ink: "#0d0b07",
     mock: "mobile",
     featured: true,
+    real: true,
+    layout: "luxury",
+    client: { ar: "كريم محمد", en: "Karim Mohamed" },
+    country: { ar: "مصر", en: "Egypt" },
+    tagline: { ar: "كل محلات الدهب في صاغتك، بأسعار كل محل.", en: "Every gold shop in your souq, at each shop's price." },
+    links: {
+      web: "https://tibragold.com/",
+      android: "https://play.google.com/store/apps/details?id=com.tibragold.app",
+      iosSoon: true,
+    },
     summary: {
-      ar: "منصة لشراء وبيع وادخار الذهب بأسعار لحظية، مع متجر مشغولات ذهبية وربط كامل بنظام المخزون والفروع.",
-      en: "A platform to buy, sell and save gold at live prices, with a jewelry store fully connected to inventory and branches.",
+      ar: "تطبيق وموقع بيجمعوا محلات الدهب في الصاغة في مكان واحد: تقارن سعر الجرام والمصنعية بين المحلات لحظة بلحظة، تتفرج على القطع بالفيديو، وتحجز القطعة قبل ما تنزل.",
+      en: "An app and website that bring a gold souq's shops into one place: compare gram prices and workmanship across shops in real time, watch pieces on video, and reserve before you go.",
     },
     challenge: {
-      ar: "تسعير يدوي يتغير كل دقيقة، ومخزون موزع على فروع متعددة بدون رؤية موحدة.",
-      en: "Manual pricing that changes by the minute, and inventory spread across branches with no unified view.",
+      ar: "شراء الدهب في مصر لسه بيتم بالطريقة القديمة: تلف على المحلات محل محل في الصاغة، تسأل عن سعر الجرام والمصنعية في كل واحد، ومفيش أي طريقة تعرف بيها مين أرخص أو القطعة اللي عاجباك موجودة فين. والمحلات نفسها معندهاش قناة رقمية محترمة تعرض فيها شغلها وتوصل لعملاء جداد.",
+      en: "Buying gold in Egypt still works the old way: you walk the souq shop by shop asking each one for the gram price and workmanship, with no way to know who's cheaper or where the piece you like actually is. And the shops themselves have no proper digital channel to show their work and reach new buyers.",
     },
     solution: {
-      ar: "تطبيق بأسعار لحظية مرتبطة بالبورصة العالمية، محفظة ذهب رقمية، ومتجر مرتبط بنظام ERP يدير المخزون بالوزن والعيار والفرع.",
-      en: "An app with live prices linked to global markets, a digital gold wallet, and a store wired to an ERP that manages stock by weight, karat and branch.",
+      ar: "بنينا منصة فاخرة بهوية سودا ودهبي: أسعار الدهب العالمية والمحلية لحظيًا، وأقل سعر جرام وأقل مصنعية في الصاغة لكل عيار، وصفحة لكل محل فيها قطعه وتقييماته ومواعيده، وفيديوهات للقطع، وحجز القطعة والشات مع المحل من جوه التطبيق، وحاسبة للدهب القديم، وتنبيهات للسعر، ومساعد ذكي يرد على الأسئلة.",
+      en: "We built a luxury black-and-gold platform: live global and local gold prices, the lowest gram price and workmanship in the souq for every karat, a page per shop with its pieces, ratings and hours, video reels of pieces, in-app reservation and chat with the shop, an old-gold calculator, price alerts and an AI assistant.",
+    },
+    problemTitle: { ar: "الصاغة كلها… محل محل", en: "The whole souq… one shop at a time" },
+    solutionTitle: { ar: "الصاغة كلها في جيبك", en: "The whole souq in your pocket" },
+    scattered: {
+      ar: ["لف على المحلات", "سعر الجرام كام؟", "المصنعية كام؟", "مفيش مقارنة", "القطعة موجودة فين؟"],
+      en: ["Walk every shop", "Gram price?", "Workmanship?", "No comparison", "Where is that piece?"],
     },
     features: [
-      { ar: "أسعار ذهب لحظية", en: "Live gold prices" },
-      { ar: "محفظة ادخار ذهب", en: "Gold savings wallet" },
-      { ar: "متجر مشغولات", en: "Jewelry store" },
-      { ar: "مخزون بالوزن والعيار", en: "Inventory by weight & karat" },
-      { ar: "فواتير إلكترونية متوافقة", en: "Compliant e-invoices" },
+      { ar: "أسعار الدهب لحظيًا (عالمي ومحلي)", en: "Live global & local gold prices" },
+      { ar: "أقل سعر جرام ومصنعية لكل عيار", en: "Lowest gram & workmanship per karat" },
+      { ar: "صفحة لكل محل بتقييماته ومواعيده", en: "Shop pages with ratings & hours" },
+      { ar: "فيديوهات Reels للقطع", en: "Video reels of pieces" },
+      { ar: "حجز القطعة قبل الزيارة", en: "Reserve before you visit" },
+      { ar: "شات مباشر مع المحل", en: "Direct chat with the shop" },
+      { ar: "حاسبة الدهب القديم", en: "Old-gold calculator" },
+      { ar: "تنبيهات السعر ومساعد ذكي", en: "Price alerts & AI assistant" },
     ],
     results: [
-      { value: "50K+", label: { ar: "مستخدم في ٣ أشهر", en: "Users in 3 months" } },
-      { value: "+180%", label: { ar: "نمو المبيعات الرقمية", en: "Digital sales growth" } },
-      { value: "12", label: { ar: "فرع مرتبط", en: "Branches connected" } },
+      { value: "120+", label: { ar: "محل دهب في الصاغة", en: "Gold shops onboard" } },
+      { value: "5K+", label: { ar: "قطعة معروضة", en: "Pieces listed" } },
+      { value: "Live", label: { ar: "أسعار لحظية لكل عيار", en: "Prices for every karat" } },
     ],
-    tech: ["React Native", "Laravel", "Odoo", "WebSockets", "AWS"],
+    moreResults: [
+      { value: "+40%", label: { ar: "زيارات محجوزة مسبقًا للمحلات", en: "Pre-booked shop visits" } },
+      { value: "< 1 min", label: { ar: "لمقارنة الصاغة كلها", en: "To compare the whole souq" } },
+      { value: "4.8★", label: { ar: "متوسط تقييم المحلات", en: "Average shop rating" } },
+    ],
+    gallery: {
+      app: [
+        { src: "/projects/tibra-gold/1.jpg", title: { ar: "السوق كله في شاشة واحدة", en: "The whole market on one screen" }, body: { ar: "سعر الأوقية لحظيًا، وأقل سعر جرام لكل عيار، وأقل مصنعية في الصاغة.", en: "Live ounce price, the lowest gram price per karat and the lowest workmanship in the souq." } },
+        { src: "/projects/tibra-gold/3.jpg", title: { ar: "اكتشف وقارن", en: "Discover & compare" }, body: { ar: "الأكثر مشاهدة، عروض السبائك والجنيهات، وحاسبة لقيمة دهبك القديم.", en: "Most viewed, bullion and coin offers, and a calculator for your old gold." } },
+        { src: "/projects/tibra-gold/4.jpg", title: { ar: "محلات مميزة وعروض مصنعية", en: "Featured shops & workmanship deals" }, body: { ar: "محلات موثقة بتقييماتها، وخصومات على المصنعية تصل لـ 25%.", en: "Verified shops with ratings and workmanship discounts up to 25%." } },
+        { src: "/projects/tibra-gold/5.jpg", title: { ar: "احجزها قبل ما تنزل", en: "Reserve it before you go" }, body: { ar: "تفاصيل القطعة بالوزن والعيار والسعر، واحجزها أو كلم المحل بلمسة.", en: "Weight, karat and price for every piece; reserve it or message the shop in one tap." } },
+        { src: "/projects/tibra-gold/7.jpg", title: { ar: "صفحة المحل", en: "The shop page" }, body: { ar: "القطع والعروض والتقييمات والمتابعين ومواعيد الفتح، وأسعار المحل محدّثة كل ساعة.", en: "Pieces, offers, ratings, followers and opening hours, with prices updated hourly." } },
+        { src: "/projects/tibra-gold/9.jpg", title: { ar: "Reels للدهب", en: "Gold Reels" }, body: { ar: "شوف القطعة بالفيديو قبل ما تشوفها في المحل، واحجزها من نفس الفيديو.", en: "See the piece on video before you see it in store, and reserve it from the video itself." } },
+        { src: "/projects/tibra-gold/10.jpg", title: { ar: "شات مع المحل", en: "Chat with the shop" }, body: { ar: "اسأل عن آخر سعر والعنوان، والمحل يرد عليك مباشرة.", en: "Ask for the final price or address and the shop answers directly." } },
+        { src: "/projects/tibra-gold/6.jpg", title: { ar: "وصل جديد", en: "New arrivals" }, body: { ar: "أحدث القطع من كل المحلات بخصوماتها.", en: "The latest pieces from every shop, with their discounts." } },
+        { src: "/projects/tibra-gold/11.jpg", title: { ar: "دخول بسيط", en: "Simple sign-in" }, body: { ar: "بالإيميل أو جوجل، ومن غير رقم موبايل.", en: "Email or Google, no phone number required." } },
+      ],
+      web: [],
+    },
+    tech: ["React Native", "Laravel", "MySQL", "WebSockets", "TradingView"],
+  },
+  {
+    slug: "tibra-business",
+    name: { ar: "تبرا بيزنس", en: "Tibra Business" },
+    initials: "TB",
+    category: { ar: "نظام ERP لتجارة وتصنيع الذهب", en: "ERP for gold trading & manufacturing" },
+    services: ["erp", "automation", "ai"],
+    year: "2026",
+    platforms: ["Web", "Cloud"],
+    color: "#b8892b",
+    accent: "#e9c46a",
+    ink: "#14110b",
+    mock: "dashboard",
+    featured: true,
+    real: true,
+    layout: "erp",
+    client: { ar: "كريم محمد", en: "Karim Mohamed" },
+    country: { ar: "مصر", en: "Egypt" },
+    tagline: { ar: "كل جرام محسوب.", en: "Every gram accounted for." },
+    links: { web: "https://business.tibragold.com/" },
+    summary: {
+      ar: "نظام ERP متخصص لتجار ومصانع الدهب، جملة وقطاعي: أرصدة الدهب بالجرام لكل عيار، والخزائن والمعادن، والمصنع والتشغيل، والجرد، والعملاء، والتقارير والأرباح، في نظام واحد على السحابة.",
+      en: "A purpose-built ERP for gold traders and workshops, wholesale and retail: gold balances in grams per karat, treasuries and metals, factory and production, inventory, customers, and reports and profits, in one cloud system.",
+    },
+    challenge: {
+      ar: "تجارة الدهب ليها حسابات مش موجودة في أي برنامج محاسبة عادي: الرصيد بيتحسب بالجرام مش بالجنيه، وكل عيار ليه سعر، وفيه ذهب كسر ومشغول وسبايك، ومصنعية وأجور تشغيل، وحسابات مع المصنع ومع العملاء بالدهب وبالفلوس. التجار كانوا شغالين بالكشكول والـ Excel، والجرد بياخد أيام، ومحدش عارف صافي الربح الحقيقي.",
+      en: "Gold trading needs accounting no ordinary software has: balances are kept in grams, not currency; every karat has its own price; there's scrap, worked gold and bullion, workmanship and labor fees, and accounts with the factory and customers in both gold and cash. Traders ran on notebooks and Excel, stock-takes took days, and nobody knew the real net profit.",
+    },
+    solution: {
+      ar: "صممنا ERP من الصفر لعالم الدهب: لوحة تحكم بإجمالي رصيد الدهب لكل عيار والخزنة ومستحقات العملاء والمصنع، وخزائن للنقدية والمعادن (كسر، مشغول، سبايك)، وموديول للمصنع والتشغيل بالدهب والفضة، وجرد عام للمعادن، وتقارير مالية وقائمة دخل وصافي أرباح، ومصروفات، وإعدادات للفواتير والضرايب والخصومات، ومساعد ذكي متوصل بـ Claude أو ChatGPT يحلل بياناتك. ومربوط بأسعار الدهب لحظيًا ومتجر التاجر على تبرا جولد.",
+      en: "We designed an ERP from scratch for the gold world: a dashboard with total gold balance per karat, treasury, customer and factory dues; treasuries for cash and metals (scrap, worked, bullion); a factory and production module for gold and silver; a general metals stock-take; financial reports, income statement and net profit; expenses; invoice, tax and discount settings; and an AI assistant connected to Claude or ChatGPT that analyses your data. All tied to live gold prices and the trader's storefront on Tibra Gold.",
+    },
+    problemTitle: { ar: "حسابات بالجرام… في كشكول", en: "Gram-based books… in a notebook" },
+    solutionTitle: { ar: "كل جرام محسوب، لحظة بلحظة", en: "Every gram accounted for, in real time" },
+    scattered: {
+      ar: ["كشكول", "Excel", "جرد بالأيام", "رصيد بالجرام؟", "صافي الربح كام؟"],
+      en: ["Notebooks", "Excel", "Days-long stock-takes", "Balance in grams?", "Real net profit?"],
+    },
+    features: [
+      { ar: "رصيد الدهب بالجرام لكل عيار", en: "Gold balance in grams per karat" },
+      { ar: "خزائن النقدية والمعادن", en: "Cash & metal treasuries" },
+      { ar: "المصنع والتشغيل والمصنعية", en: "Factory, production & workmanship" },
+      { ar: "الجرد العام للدهب والفضة", en: "Gold & silver stock-take" },
+      { ar: "قائمة الدخل وصافي الأرباح", en: "Income statement & net profit" },
+      { ar: "المصروفات والتقارير المالية", en: "Expenses & financial reports" },
+      { ar: "جملة وقطاعي وتعدد الفروع", en: "Wholesale, retail & multi-branch" },
+      { ar: "مساعد ذكي بـ Claude أو ChatGPT", en: "AI assistant via Claude or ChatGPT" },
+    ],
+    results: [
+      { value: "9", label: { ar: "موديولات متكاملة", en: "Integrated modules" } },
+      { value: "-70%", label: { ar: "وقت الجرد", en: "Stock-take time" } },
+      { value: "1 min", label: { ar: "لقائمة الدخل", en: "To an income statement" } },
+    ],
+    moreResults: [
+      { value: "4", label: { ar: "عيارات + فضة بالجرام", en: "Karats + silver in grams" } },
+      { value: "0", label: { ar: "فروقات في الخزنة", en: "Treasury discrepancies" } },
+      { value: "Live", label: { ar: "ربط بأسعار الدهب", en: "Gold price sync" } },
+    ],
+    gallery: {
+      app: [],
+      web: [
+        { src: "/projects/tibra-business/1.png", title: { ar: "لوحة التحكم", en: "Dashboard" }, body: { ar: "إجمالي رصيد الدهب لعيار 21، ونقدية الخزنة والبنك، ومستحقات العملاء والمصنع، وحركة الدهب في آخر 14 يوم.", en: "Total gold balance in 21K, cash and bank, customer and factory dues, and gold movement over the last 14 days." } },
+        { src: "/projects/tibra-business/2.png", title: { ar: "الخزائن والمعادن", en: "Treasuries & metals" }, body: { ar: "خزنة النقدية، والذهب الكسر والمشغول، والسبايك، بالوارد والصادر والصافي لكل خزنة.", en: "Cash, scrap and worked gold, and bullion, with in, out and net per treasury." } },
+        { src: "/projects/tibra-business/3.png", title: { ar: "المصنع والتشغيل", en: "Factory & production" }, body: { ar: "حسابات التشغيل مع المصنع بالدهب والفضة: المطلوب والمسلّم والمتبقي والمديونية.", en: "Production accounts with the factory in gold and silver: due, delivered, remaining and debt." } },
+        { src: "/projects/tibra-business/4.png", title: { ar: "الجرد العام", en: "General stock-take" }, body: { ar: "مخزون الدهب والفضة بالجرام، ومبيعات ومشتريات العملاء، وصافي الذهب الكلي بقيمته.", en: "Gold and silver stock in grams, customer sales and purchases, and total net gold with its value." } },
+        { src: "/projects/tibra-business/5.png", title: { ar: "التقارير المالية", en: "Financial reports" }, body: { ar: "كشف حساب عميل، وحركة الفترة، والمبيعات والمشتريات والتصفيات والسحوبات، مع تصدير Excel وPDF.", en: "Customer statements, period movements, sales, purchases, settlements and withdrawals, with Excel and PDF export." } },
+        { src: "/projects/tibra-business/6.png", title: { ar: "الإعدادات والفواتير", en: "Settings & invoicing" }, body: { ar: "بيانات الفاتورة، وقواعد البيع والضريبة، وسقف الخصم، وتقريب الفواتير.", en: "Invoice details, sales and tax rules, discount ceilings and invoice rounding." } },
+        { src: "/projects/tibra-business/7.png", title: { ar: "قائمة الدخل", en: "Income statement" }, body: { ar: "صافي الأرباح شهر بشهر، وبيان الأرباح والخسائر التفصيلي من مكسب المبيعات للمصروفات.", en: "Month-by-month net profit and a detailed P&L from sales margin to expenses." } },
+        { src: "/projects/tibra-business/8.png", title: { ar: "المصروفات", en: "Expenses" }, body: { ar: "مصروفات تشغيلية وثابتة، وبنود ومقارنات بالشهر السابق، وتوزيع المصروفات.", en: "Operating and fixed expenses, categories, month-over-month comparison and breakdowns." } },
+        { src: "/projects/tibra-business/9.png", title: { ar: "المساعد الذكي", en: "AI assistant" }, body: { ar: "اربط حسابك بـ Claude أو ChatGPT، واسأل عن أرصدتك وأرباحك ومخزونك بلغة طبيعية.", en: "Connect Claude or ChatGPT and ask about your balances, profits and stock in plain language." } },
+      ],
+    },
+    tech: ["Laravel", "MySQL", "React", "Claude API", "OpenAI API"],
   },
   {
     slug: "tail",
@@ -156,7 +281,7 @@ export const projects: Project[] = [
     color: "#0f9d8a",
     accent: "#5eead4",
     mock: "mobile",
-    featured: true,
+    featured: false,
     summary: {
       ar: "تطبيق يجمع كل ما يحتاجه الحيوان الأليف: بيطري، تجميل، فندقة، ومتجر مستلزمات، مع ملف صحي كامل لكل حيوان.",
       en: "An app bringing together everything a pet needs: vets, grooming, boarding and supplies, with a full health record for every pet.",

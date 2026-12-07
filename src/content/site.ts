@@ -127,11 +127,11 @@ export const testimonials: { quote: T; name: T; role: T }[] = [
   },
   {
     quote: {
-      ar: "فريق محترف بمعنى الكلمة. أطلقنا تطبيق تبرة جولد في وقت قياسي، وتجاوزنا ٥٠ ألف مستخدم في أول ثلاثة أشهر.",
-      en: "A truly professional team. We launched Tibra Gold in record time and passed 50,000 users in the first three months.",
+      ar: "فريق محترف بمعنى الكلمة. أطلقنا متجر رواج في وقت قياسي، وتجاوزنا ٥٠ ألف مستخدم في أول ثلاثة أشهر.",
+      en: "A truly professional team. We launched the Rawaj store in record time and passed 50,000 users in the first three months.",
     },
     name: { ar: "أ. سارة القحطاني", en: "Sarah Al-Qahtani" },
-    role: { ar: "مديرة المنتج، تبرة جولد", en: "Head of Product, Tibra Gold" },
+    role: { ar: "مديرة المنتج، رواج", en: "Head of Product, Rawaj" },
   },
   {
     quote: {
@@ -211,6 +211,7 @@ export const techStack = [
 export const clients = [
   "Abbas Group",
   "Tibra Gold",
+  "Tibra Business",
   "Fen Dah",
   "Tail",
   "Nakhla Logistics",
