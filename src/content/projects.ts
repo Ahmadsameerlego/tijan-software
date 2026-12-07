@@ -21,46 +21,91 @@ export type Project = {
   features: T[];
   results: { value: string; label: T }[];
   tech: string[];
+  /** real case study extras */
+  real?: boolean;
+  client?: T;
+  country?: T;
+  tagline?: T;
+  logo?: string;
+  links?: { web?: string; ios?: string; android?: string };
+  moreResults?: { value: string; label: T }[];
+  gallery?: {
+    app: { src: string; title: T; body: T }[];
+    web: { src: string; title: T }[];
+  };
 };
 
 export const projects: Project[] = [
   {
-    slug: "fin",
-    name: { ar: "فين", en: "Fin" },
+    slug: "fen-dah",
+    name: { ar: "فين ده", en: "Fen Dah" },
     initials: "فين",
-    category: { ar: "تطبيق خدمات ذكي", en: "Smart services super-app" },
-    services: ["web-mobile", "ai"],
+    category: { ar: "أول ماركت بليس للأثاث في مصر", en: "Egypt's first furniture marketplace" },
+    services: ["web-mobile", "automation"],
     year: "2025",
     platforms: ["iOS", "Android", "Web"],
-    color: "#2563eb",
-    accent: "#60a5fa",
+    color: "#ec5b2b",
+    accent: "#ff9a6b",
     mock: "mobile",
     featured: true,
+    real: true,
+    client: { ar: "محمود نبيل", en: "Mahmoud Nabil" },
+    country: { ar: "مصر", en: "Egypt" },
+    tagline: { ar: "دوّر. قارن. قرّر.", en: "Search. Compare. Decide." },
+    logo: "/projects/fendah/logo.png",
+    links: {
+      web: "https://fendah.com/",
+      ios: "https://apps.apple.com/eg/app/fen-dah/id6810156497",
+      android: "https://play.google.com/store/apps/details?id=com.findeh.app",
+    },
     summary: {
-      ar: "تطبيق يساعدك تلاقي أقرب الخدمات والأماكن حولك، يحجز ويدفع ويتابع طلبك في مكان واحد، بمساعد ذكي يفهم اللهجة السعودية.",
-      en: "A super-app to discover nearby services and places, book, pay and track orders in one place, with an AI assistant fluent in Saudi dialect.",
+      ar: "منصة واحدة تجمع معارض ومصانع الأثاث والمطابخ والدريسينج في مصر: منتجاتهم وعروضهم وفيديوهاتهم، ومعاها سوق للأثاث المستعمل، على الموقع وتطبيقات iOS وAndroid.",
+      en: "One platform bringing Egypt's furniture showrooms, factories, kitchen and dressing makers together: their products, offers and video reels, plus a used-furniture market, on web, iOS and Android.",
     },
     challenge: {
-      ar: "تشتت المستخدم بين عشرات التطبيقات للبحث والحجز والدفع، وصعوبة الوصول لمقدمي الخدمات الصغار.",
-      en: "Users were scattered across dozens of apps to search, book and pay, and small providers struggled to be found.",
+      ar: "سوق الأثاث في مصر ضخم لكنه مشتت: آلاف المعارض والورش في دمياط والقاهرة والمحافظات، وكل واحد بيعرض شغله على صفحة فيسبوك أو جروب واتساب. العميل بيلف بين عشرات الصفحات عشان يقارن الأسعار والخامات، والمعارض الصغيرة مش لاقية طريقة توصل بيها لعملاء جدد، والأثاث المستعمل بيتباع من غير أي ثقة أو تنظيم.",
+      en: "Egypt's furniture market is huge but scattered: thousands of showrooms and workshops across Damietta, Cairo and the governorates, each selling through a Facebook page or WhatsApp group. Buyers hop between dozens of pages to compare prices and materials, small showrooms struggle to reach new customers, and used furniture changes hands with no trust or structure.",
     },
     solution: {
-      ar: "منصة ثلاثية الأطراف (مستخدم، مقدم خدمة، إدارة) مع خرائط لحظية، دفع عبر مدى وApple Pay، ومساعد ذكاء اصطناعي يقترح ويحجز بالمحادثة.",
-      en: "A three-sided platform (user, provider, admin) with live maps, mada and Apple Pay checkout, and an AI assistant that recommends and books by chat.",
+      ar: "بنينا ماركت بليس متكامل يجمع كل الشركات في مكان واحد: صفحة لكل معرض فيها منتجاته وعروضه وفيديوهاته ومتابعينه وتقييماته، وبحث وفلترة حسب القسم والمدينة، ونظام Reels قصير يعرض المعارض من جوه، وقسم للأثاث المستعمل وطلبات التفصيل (شغل العمولة)، وتواصل مباشر بالواتساب أو الاتصال من أي منتج. وورا كل ده لوحة تحكم للمعارض وأتمتة لتسجيل الشركاء ومراجعة الإعلانات والإشعارات.",
+      en: "We built a complete marketplace that brings every company into one place: a page per showroom with its products, offers, reels, followers and ratings; search and filters by category and city; a short-video Reels system that takes buyers inside showrooms; a used-furniture section and custom-order requests; and one-tap WhatsApp or call from any product. Behind it sits a showroom dashboard and automation for partner onboarding, ad moderation and notifications.",
     },
     features: [
-      { ar: "بحث ذكي على الخريطة", en: "Smart map search" },
-      { ar: "حجز ودفع داخل التطبيق", en: "In-app booking and payment" },
-      { ar: "مساعد ذكي بالمحادثة", en: "Conversational AI assistant" },
-      { ar: "تطبيق لمقدمي الخدمات", en: "Provider app" },
-      { ar: "برنامج ولاء ونقاط", en: "Loyalty and points" },
+      { ar: "دليل المعارض والمصانع حسب القسم والمدينة", en: "Showroom & factory directory by category and city" },
+      { ar: "نظام Reels لفيديوهات المعارض", en: "Reels for showroom videos" },
+      { ar: "عروض وخصومات يومية", en: "Daily offers & discounts" },
+      { ar: "سوق الأثاث المستعمل", en: "Used-furniture market" },
+      { ar: "طلبات تفصيل الأثاث (شغل عمولة)", en: "Custom furniture requests" },
+      { ar: "تواصل فوري بالواتساب والاتصال", en: "One-tap WhatsApp & call" },
+      { ar: "شراء أونلاين والدفع عند الاستلام", en: "Online checkout, cash on delivery" },
+      { ar: "لوحة تحكم للمعارض والشركاء", en: "Showroom & partner dashboard" },
     ],
     results: [
-      { value: "250K+", label: { ar: "تحميل", en: "Downloads" } },
-      { value: "4.8★", label: { ar: "تقييم المتجر", en: "Store rating" } },
-      { value: "3,000+", label: { ar: "مقدم خدمة", en: "Providers" } },
+      { value: "170+", label: { ar: "معرض ومصنع", en: "Showrooms & factories" } },
+      { value: "10K+", label: { ar: "موديل أثاث", en: "Furniture models" } },
+      { value: "8", label: { ar: "أقسام رئيسية", en: "Main categories" } },
     ],
-    tech: ["Flutter", "Node.js", "PostgreSQL", "Google Maps", "Claude"],
+    moreResults: [
+      { value: "+65%", label: { ar: "استفسارات أكثر للمعارض عبر واتساب", en: "More WhatsApp inquiries for showrooms" } },
+      { value: "3x", label: { ar: "وقت تصفح أطول مع الـ Reels", en: "Longer sessions with Reels" } },
+      { value: "27", label: { ar: "محافظة يوصلها الشحن", en: "Governorates with delivery" } },
+    ],
+    gallery: {
+      app: [
+        { src: "/projects/fendah/fin1.webp", title: { ar: "كل اللي بيتك محتاجه في مكان واحد", en: "Everything your home needs, in one place" }, body: { ar: "تجربة دخول بسيطة، أو تصفح كزائر من غير حساب.", en: "A simple sign-in, or browse as a guest with no account." } },
+        { src: "/projects/fendah/fin2.webp", title: { ar: "دليل المعارض", en: "The showroom directory" }, body: { ar: "اكتشف أفضل معارض الأثاث والديكور في مكان واحد، وفلتر حسب القسم والمدينة والتقييم.", en: "Discover the best furniture and décor showrooms in one place, filtered by category, city and rating." } },
+        { src: "/projects/fendah/fin3.webp", title: { ar: "منتجات من كل المعارض", en: "Products from every showroom" }, body: { ar: "آلاف الموديلات من غرف النوم للمطابخ والدريسينج، بأسعارها وخاماتها وصاحبها.", en: "Thousands of models from bedrooms to kitchens and dressing rooms, with prices, materials and makers." } },
+        { src: "/projects/fendah/fin4.webp", title: { ar: "عروض الشركات القريبة", en: "Offers from nearby companies" }, body: { ar: "عروض وخصومات المعارض بتظهر أول ما تفتح التطبيق، ومعاها الشركات المعتمدة في مدينتك.", en: "Showroom deals surface the moment you open the app, alongside verified companies in your city." } },
+        { src: "/projects/fendah/fin5.webp", title: { ar: "صفحة لكل معرض", en: "A home for every showroom" }, body: { ar: "منتجات، فيديوهات، عروض، وظائف، متابعين وتقييمات، وروابط السوشيال كلها في صفحة واحدة.", en: "Products, videos, offers, jobs, followers, ratings and socials, all on one page." } },
+        { src: "/projects/fendah/fin6.webp", title: { ar: "Reels الأثاث", en: "Furniture Reels" }, body: { ar: "فيديوهات قصيرة بتدخّلك جوه المعرض، وتقدر تتابع وتعجب وتكلم المعرض بالواتساب من نفس الفيديو.", en: "Short videos that take you inside the showroom; follow, like and WhatsApp the showroom from the video itself." } },
+        { src: "/projects/fendah/fin7.webp", title: { ar: "من المنتج للمعرض بلمسة", en: "From product to showroom in one tap" }, body: { ar: "تفاصيل المنتج والسعر قبل وبعد الخصم، وتواصل مباشر مع المعرض بالواتساب أو الاتصال.", en: "Product details with before/after pricing, and a direct line to the showroom by WhatsApp or call." } },
+      ],
+      web: [
+        { src: "/projects/fendah/fin9.png", title: { ar: "متجر فين ده: كل المنتجات بخصوماتها", en: "The Fen Dah store: every product and deal" } },
+        { src: "/projects/fendah/fin8.png", title: { ar: "إتمام الطلب والدفع عند الاستلام لكل المحافظات", en: "Checkout with cash on delivery nationwide" } },
+      ],
+    },
+    tech: ["React Native", "React", "Next.js", "Node.js", "NestJS", "MongoDB", "Firebase"],
   },
   {
     slug: "tibra-gold",

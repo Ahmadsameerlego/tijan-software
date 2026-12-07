@@ -147,7 +147,7 @@ export const testimonials: { quote: T; name: T; role: T }[] = [
       en: "The AI assistant they built answers over 70% of our customer inquiries automatically, in natural Saudi dialect.",
     },
     name: { ar: "أ. نورة الشمري", en: "Noura Al-Shammari" },
-    role: { ar: "مديرة تجربة العملاء، فين", en: "CX Director, Fin" },
+    role: { ar: "مديرة تجربة المرضى، عيادات معين", en: "Patient Experience Director, Maeen Clinics" },
   },
 ];
 
@@ -211,7 +211,7 @@ export const techStack = [
 export const clients = [
   "Abbas Group",
   "Tibra Gold",
-  "Fin",
+  "Fen Dah",
   "Tail",
   "Nakhla Logistics",
   "Maeen Clinics",

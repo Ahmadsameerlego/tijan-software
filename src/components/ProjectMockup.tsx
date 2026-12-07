@@ -1,8 +1,10 @@
 import type { Project } from "@/content/projects";
 import type { Locale } from "@/lib/i18n";
+import Image from "next/image";
 
 /** Generated, brand-colored product mockups (placeholders until real screenshots arrive). */
 export function ProjectMockup({ p, lang, large = false }: { p: Project; lang: Locale; large?: boolean }) {
+  if (p.gallery) return <RealCover p={p} lang={lang} />;
   const bg = `radial-gradient(120% 90% at 20% 0%, ${p.color}55, transparent 60%), radial-gradient(90% 80% at 100% 100%, ${p.accent}30, transparent 60%), #0a1424`;
   return (
     <div className="relative h-full w-full overflow-hidden" style={{ background: bg }}>
@@ -146,6 +148,37 @@ function Browser({ p, lang }: { p: Project; lang: Locale }) {
           </div>
         </div>
       )}
+    </div>
+  );
+}
+
+/** Cover built from the project's real screenshots: website behind, phones in front. */
+function RealCover({ p }: { p: Project; lang: Locale }) {
+  const g = p.gallery!;
+  const phones = [g.app[1], g.app[5], g.app[3]].filter(Boolean);
+  return (
+    <div
+      className="relative h-full w-full overflow-hidden"
+      style={{ background: `radial-gradient(120% 90% at 80% 0%, ${p.color}66, transparent 55%), radial-gradient(90% 80% at 0% 100%, ${p.color}40, transparent 60%), #0f1b3d` }}
+    >
+      <div className="absolute inset-0 bg-grid opacity-30" />
+      {g.web[0] && (
+        <div className="absolute inset-x-[6%] top-[10%] overflow-hidden rounded-xl border border-white/10 shadow-2xl shadow-black/50 transition-transform duration-700 group-hover:-translate-y-1">
+          <div className="relative aspect-[2000/1078]">
+            <Image src={g.web[0].src} alt="" fill sizes="600px" className="object-cover object-top" />
+          </div>
+        </div>
+      )}
+      <div className="absolute inset-x-0 bottom-0 flex items-end justify-center gap-3">
+        {phones.map((ph, i) => (
+          <div
+            key={ph.src}
+            className={`relative aspect-[266/592] w-[22%] overflow-hidden rounded-[1.3rem] border-4 border-[#161d2b] shadow-2xl shadow-black/60 transition-transform duration-700 ${i === 1 ? "z-10 translate-y-[12%] group-hover:translate-y-[8%]" : "translate-y-[30%] group-hover:translate-y-[24%]"}`}
+          >
+            <Image src={ph.src} alt="" fill sizes="200px" className="object-cover object-top" />
+          </div>
+        ))}
+      </div>
     </div>
   );
 }

@@ -12,6 +12,7 @@ import { Button } from "./Button";
 import { ThemeToggle } from "./ThemeToggle";
 import { href, ui, type Locale } from "@/lib/i18n";
 import { services } from "@/content/services";
+import { projects } from "@/content/projects";
 
 export function Navbar({ lang }: { lang: Locale }) {
   const pathname = usePathname();
@@ -35,6 +36,8 @@ export function Navbar({ lang }: { lang: Locale }) {
     document.body.style.overflow = open ? "hidden" : "";
   }, [open]);
 
+  // pages that open on a dark hero always get a solid navbar
+  const solid = projects.some((p) => p.real && pathname.endsWith(`/work/${p.slug}`));
   const other: Locale = lang === "ar" ? "en" : "ar";
   const switchHref = pathname.replace(/^\/(ar|en)/, `/${other}`);
 
@@ -54,7 +57,7 @@ export function Navbar({ lang }: { lang: Locale }) {
       <div
         className={clsx(
           "mx-auto mt-3 flex max-w-7xl items-center justify-between rounded-2xl px-4 py-3 transition-all duration-500 sm:px-6",
-          scrolled || open
+          scrolled || open || solid
             ? "mx-3 border border-line bg-surface/75 shadow-2xl shadow-[#0b1a2e]/10 dark:shadow-black/40 backdrop-blur-xl sm:mx-auto"
             : "border border-transparent",
         )}

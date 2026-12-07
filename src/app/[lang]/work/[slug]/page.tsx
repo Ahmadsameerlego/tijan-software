@@ -12,6 +12,7 @@ import { Icon } from "@/components/Icon";
 import { href, isLocale, locales, ui } from "@/lib/i18n";
 import { getProject, projects } from "@/content/projects";
 import { getService } from "@/content/services";
+import { RealCaseStudy } from "@/components/case/RealCaseStudy";
 
 export const dynamicParams = false;
 
@@ -30,6 +31,7 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/work/[s
   const { lang, slug } = await params;
   const p = getProject(slug);
   if (!p || !isLocale(lang)) notFound();
+  if (p.real && p.gallery) return <RealCaseStudy p={p} lang={lang} />;
   const ar = lang === "ar";
   const Back = ar ? ArrowRight : ArrowLeft;
   const others = projects.filter((x) => x.slug !== p.slug).slice(0, 2);
