@@ -32,8 +32,8 @@ export function ProjectCard({ p, lang, large = false }: { p: Project; lang: Loca
             <ArrowUpRight className="size-5 rtl:-scale-x-100" />
           </span>
         </div>
-        <p className="mt-3 line-clamp-2 text-sm leading-7 text-muted">{p.summary[lang]}</p>
-        <div className="mt-auto grid grid-cols-3 gap-3 border-t border-line pt-5 mt-6">
+        <p className="mb-6 mt-3 line-clamp-2 text-sm leading-7 text-muted">{p.summary[lang]}</p>
+        <div className="mt-auto grid grid-cols-3 gap-3 border-t border-line pt-5">
           {p.results.map((r) => (
             <div key={r.label.en}>
               <div dir="ltr" className="text-start text-base font-bold text-fg rtl:text-end">{r.value}</div>

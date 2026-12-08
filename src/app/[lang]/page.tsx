@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, Calculator, Check, FileCheck2, Quote, Scale, TrendingUp } from "lucide-react";
+import { ArrowUpRight, Calculator, FileCheck2, Quote, Scale, TrendingUp } from "lucide-react";
 import clsx from "clsx";
 import { Hero } from "@/components/home/Hero";
 import { Marquee } from "@/components/Marquee";
@@ -14,7 +14,7 @@ import { Button } from "@/components/Button";
 import { href, isLocale, ui } from "@/lib/i18n";
 import { services } from "@/content/services";
 import { projects } from "@/content/projects";
-import { clients, faqs, process, stats, techStack, testimonials, values } from "@/content/site";
+import { clients, faqs, process, stats, testimonials } from "@/content/site";
 import { notFound } from "next/navigation";
 
 export default async function Home({ params }: PageProps<"/[lang]">) {
@@ -48,8 +48,8 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           }
           body={
             ar
-              ? "نجمع بين هندسة البرمجيات والخبرة المالية العميقة، فنبني لك الأنظمة ونشغّلها ونحوّل أرقامك إلى قرارات."
-              : "We combine software engineering with deep financial expertise: we build your systems, run them, and turn your numbers into decisions."
+              ? "نبني أنظمتك ونشغّلها، ونحوّل أرقامك إلى قرارات."
+              : "We build and run your systems, and turn your numbers into decisions."
           }
           action={<Button href={href(lang, "/services")} variant="ghost">{ui.common.allServices[lang]}</Button>}
         />
@@ -63,7 +63,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
               <Link
                 href={href(lang, `/services/${s.slug}`)}
                 className={clsx(
-                  "group relative flex h-full min-h-72 flex-col overflow-hidden rounded-3xl border border-line p-7 transition-all duration-500 hover:-translate-y-1 hover:border-gold-500/40 sm:p-8",
+                  "group relative flex h-full min-h-60 flex-col overflow-hidden rounded-3xl border border-line p-7 transition-all duration-500 hover:-translate-y-1 hover:border-gold-500/40 sm:p-8",
                   s.category === "finance" ? "bg-gradient-to-br from-gold-500/[0.12] via-surface to-surface" : "bg-surface/70",
                 )}
               >
@@ -76,15 +76,6 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
                 </div>
                 <h3 className="relative mt-8 text-xl font-bold text-fg sm:text-2xl">{s.title[lang]}</h3>
                 <p className="relative mt-3 max-w-lg text-sm leading-7 text-muted">{s.short[lang]}</p>
-                {(i === 0 || i === 5) && (
-                  <div className="relative mt-5 flex flex-wrap gap-2">
-                    {s.features.slice(0, 4).map((f) => (
-                      <span key={f.title.en} className="rounded-full border border-line bg-fg/[0.03] px-3 py-1 text-xs text-fg-2">
-                        {f.title[lang]}
-                      </span>
-                    ))}
-                  </div>
-                )}
                 <span className="relative mt-auto flex items-center gap-1.5 pt-8 text-sm font-medium text-gold-400">
                   {ui.common.learnMore[lang]}
                   <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5" />
@@ -116,7 +107,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         <SectionHeading
           eyebrow={ar ? "أعمال مختارة" : "Selected work"}
           title={ar ? <>مشاريع <span className="text-gold-gradient">صنعت الفرق</span></> : <>Projects that <span className="text-gold-gradient">made a difference</span></>}
-          body={ar ? "نماذج من منتجات وأنظمة بنيناها لعملائنا، ونتائج حقيقية يمكن قياسها." : "A selection of products and systems we've built for clients, with measurable results."}
+          
           action={<Button href={href(lang, "/work")} variant="ghost">{ui.common.allWork[lang]}</Button>}
         />
         <div className="grid gap-6 md:grid-cols-2">
@@ -143,22 +134,9 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
             </h2>
             <p className="mt-6 text-base leading-8 text-muted sm:text-lg">
               {ar
-                ? "فريقنا من المحاسبين القانونيين والمستشارين الماليين بخبرة تتجاوز ١٥ سنة في السوق السعودي يدير حساباتك، يقدّم إقراراتك في موعدها، ويعطيك صورة مالية واضحة لتتخذ قراراتك بثقة، بتكلفة أقل بكثير من قسم مالي داخلي."
-                : "Our chartered accountants and financial advisors, with 15+ years in the Saudi market, run your books, file on time, and give you a clear financial picture to decide with confidence, at a fraction of the cost of an in-house team."}
+                ? "محاسبون قانونيون بخبرة ١٥+ سنة يديرون حساباتك ويقدّمون إقراراتك في موعدها، بتكلفة أقل من قسم مالي داخلي."
+                : "Chartered accountants with 15+ years' experience run your books and file on time, for less than an in-house team."}
             </p>
-            <ul className="mt-8 grid gap-3 sm:grid-cols-2">
-              {(ar
-                ? ["محاسب مخصص لشركتك", "إقرارات الزكاة وضريبة القيمة المضافة", "قوائم مالية معتمدة", "مدير مالي عند الطلب"]
-                : ["A dedicated accountant", "Zakat & VAT filings", "Certified financial statements", "CFO on demand"]
-              ).map((t) => (
-                <li key={t} className="flex items-center gap-3 text-sm text-fg-2">
-                  <span className="grid size-6 place-items-center rounded-full bg-gold-500/15 text-gold-400">
-                    <Check className="size-3.5" />
-                  </span>
-                  {t}
-                </li>
-              ))}
-            </ul>
             <div className="mt-10">
               <Button href={href(lang, "/services/financial-consulting")}>{ui.common.learnMore[lang]}</Button>
             </div>
@@ -183,26 +161,6 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         </div>
       </Section>
 
-      {/* why */}
-      <Section>
-        <SectionHeading
-          center
-          eyebrow={ar ? "لماذا تيجان" : "Why Tijan"}
-          title={ar ? <>لأن مشروعك <span className="text-gold-gradient">يستحق الأفضل</span></> : <>Because your project <span className="text-gold-gradient">deserves the best</span></>}
-        />
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {values.map((v, i) => (
-            <Reveal key={i} delay={i * 0.08} className="group rounded-3xl border border-line bg-surface/60 p-7 transition-colors hover:border-gold-500/30">
-              <span className="grid size-12 place-items-center rounded-xl bg-gold-500/10 text-gold-400 transition-transform duration-500 group-hover:rotate-[-8deg] group-hover:scale-110">
-                <Icon name={v.icon} className="size-6" />
-              </span>
-              <h3 className="mt-6 text-lg font-bold text-fg">{v.title[lang]}</h3>
-              <p className="mt-3 text-sm leading-7 text-muted">{v.body[lang]}</p>
-            </Reveal>
-          ))}
-        </div>
-      </Section>
-
       {/* process */}
       <Section className="bg-surface/40">
         <SectionHeading
@@ -223,14 +181,6 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         </div>
       </Section>
 
-      {/* tech */}
-      <section className="py-16">
-        <p className="mb-8 text-center text-xs uppercase tracking-[0.3em] text-subtle">
-          {ar ? "تقنيات نتقنها" : "Technologies we master"}
-        </p>
-        <Marquee items={techStack} />
-      </section>
-
       {/* testimonials */}
       <Section>
         <SectionHeading
@@ -239,7 +189,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           title={ar ? <>كلام عملائنا <span className="text-gold-gradient">أبلغ من كلامنا</span></> : <>Our clients <span className="text-gold-gradient">say it best</span></>}
         />
         <div className="grid gap-5 md:grid-cols-2">
-          {testimonials.map((t, i) => (
+          {testimonials.slice(0, 2).map((t, i) => (
             <Reveal key={i} delay={(i % 2) * 0.1} className="relative rounded-3xl border border-line bg-gradient-to-b from-fg/[0.04] to-transparent p-8 sm:p-10">
               <Quote className="size-9 text-gold-500/40 rtl:-scale-x-100" />
               <p className="mt-5 text-lg leading-9 text-fg-2">{t.quote[lang]}</p>
@@ -268,9 +218,6 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
               <br />
               <span className="text-gold-gradient">{ar ? "عندنا الإجابة" : "We've got answers"}</span>
             </h2>
-            <p className="mt-5 leading-8 text-muted">
-              {ar ? "لم تجد إجابتك؟ فريقنا جاهز يرد عليك خلال ساعات." : "Didn't find your answer? Our team will get back to you within hours."}
-            </p>
             <div className="mt-8">
               <Button href={href(lang, "/contact")} variant="ghost">{ui.common.talkToUs[lang]}</Button>
             </div>

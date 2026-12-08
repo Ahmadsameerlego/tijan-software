@@ -13,7 +13,6 @@ import { ProjectCard } from "@/components/ProjectCard";
 import { href, isLocale, locales, ui } from "@/lib/i18n";
 import { getService, services } from "@/content/services";
 import { projects } from "@/content/projects";
-import { process } from "@/content/site";
 
 export const dynamicParams = false;
 
@@ -102,23 +101,12 @@ export default async function ServicePage({ params }: PageProps<"/[lang]/service
         </div>
       </Section>
 
-      {/* process + industries + tech */}
+      {/* faq + industries + tech */}
       <Section>
         <div className="grid gap-14 lg:grid-cols-2">
           <Reveal>
-            <h2 className="text-2xl font-bold text-fg sm:text-3xl">{ar ? "كيف ننفذ" : "How we deliver"}</h2>
-            <ol className="mt-8 space-y-0">
-              {process.map((p, i) => (
-                <li key={i} className="relative flex gap-5 pb-8 last:pb-0">
-                  {i < process.length - 1 && <span className="absolute top-10 bottom-0 start-5 w-px bg-gradient-to-b from-gold-500/50 to-fg/5" />}
-                  <span className="relative grid size-10 shrink-0 place-items-center rounded-full border border-gold-500/40 bg-surface-2 text-sm font-bold text-gold-300">{i + 1}</span>
-                  <div>
-                    <h3 className="font-bold text-fg">{p.title[lang]}</h3>
-                    <p className="mt-1.5 text-sm leading-7 text-muted">{p.body[lang]}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
+            <h2 className="mb-8 text-2xl font-bold text-fg sm:text-3xl">{ar ? "أسئلة شائعة" : "FAQ"}</h2>
+            <FAQ items={s.faqs.map((f) => ({ q: f.q[lang], a: f.a[lang] }))} />
           </Reveal>
           <div className="space-y-6">
             <Reveal delay={0.1} className="rounded-3xl border border-line bg-surface/60 p-7">
@@ -136,9 +124,6 @@ export default async function ServicePage({ params }: PageProps<"/[lang]/service
                   <span key={x} className="rounded-lg border border-gold-500/20 bg-gold-500/[0.06] px-3 py-1.5 font-mono text-xs text-gold-200">{x}</span>
                 ))}
               </div>
-            </Reveal>
-            <Reveal delay={0.2}>
-              <FAQ items={s.faqs.map((f) => ({ q: f.q[lang], a: f.a[lang] }))} />
             </Reveal>
           </div>
         </div>

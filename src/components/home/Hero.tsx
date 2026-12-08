@@ -1,16 +1,10 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
-import { AnimatePresence, motion, useMotionValue, useSpring, useTransform } from "framer-motion";
-import { Bot, CircleCheck, Code2, TrendingUp } from "lucide-react";
+import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { CircleCheck, TrendingUp } from "lucide-react";
 import { Button } from "../Button";
 import { href, ui, type Locale } from "@/lib/i18n";
-
-const words = {
-  ar: ["تطوير التطبيقات", "أنظمة ERP", "أنظمة CRM", "الأتمتة", "الذكاء الاصطناعي", "الاستشارات المالية"],
-  en: ["App development", "ERP systems", "CRM systems", "Automation", "Artificial intelligence", "Financial advisory"],
-};
 
 const copy = {
   ar: {
@@ -18,30 +12,21 @@ const copy = {
     h1a: "نبني البرمجيات",
     h1b: "التي تُتوِّج",
     h1c: "أعمالك",
-    sub: "من الفكرة إلى الإطلاق، نصمم ونطور مواقع وتطبيقات وأنظمة ذكية بمعايير عالمية، ونوفّر خبراء ماليين يديرون حساباتك بدقة. شريك واحد للتقنية والمال.",
-    experts: "خبراء في",
+    sub: "مواقع وتطبيقات وأنظمة ذكية بمعايير عالمية، ومحاسبين خبراء يديرون حساباتك. شريك واحد للتقنية والمال.",
     work: "شاهد أعمالنا",
-    trust: "يثق بنا أكثر من ٨٥ عميلًا في الخليج",
   },
   en: {
     pre: "Saudi software house & financial advisory",
     h1a: "We build software",
     h1b: "that crowns",
     h1c: "your business",
-    sub: "From idea to launch, we design and engineer world-class websites, apps and intelligent systems, and provide finance experts who run your books with precision. One partner for technology and finance.",
-    experts: "Experts in",
+    sub: "World-class websites, apps and smart systems, plus expert accountants to run your books. One partner for tech and finance.",
     work: "See our work",
-    trust: "Trusted by 85+ clients across the GCC",
   },
 };
 
 export function Hero({ lang }: { lang: Locale }) {
   const c = copy[lang];
-  const [i, setI] = useState(0);
-  useEffect(() => {
-    const t = setInterval(() => setI((v) => (v + 1) % words[lang].length), 2200);
-    return () => clearInterval(t);
-  }, [lang]);
 
   const mx = useMotionValue(0);
   const my = useMotionValue(0);
@@ -111,29 +96,6 @@ export function Hero({ lang }: { lang: Locale }) {
           </motion.p>
 
           <motion.div
-            className="mt-6 flex items-center gap-3 text-sm text-fg-2"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.7 }}
-          >
-            <span>{c.experts}</span>
-            <span className="relative inline-flex h-9 min-w-48 items-center overflow-hidden rounded-lg border border-line bg-fg/[0.03] px-3">
-              <AnimatePresence mode="wait">
-                <motion.span
-                  key={i}
-                  initial={{ y: 24, opacity: 0 }}
-                  animate={{ y: 0, opacity: 1 }}
-                  exit={{ y: -24, opacity: 0 }}
-                  transition={{ duration: 0.35 }}
-                  className="font-semibold text-gold-300"
-                >
-                  {words[lang][i]}
-                </motion.span>
-              </AnimatePresence>
-            </span>
-          </motion.div>
-
-          <motion.div
             className="mt-10 flex flex-wrap gap-3"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -143,29 +105,6 @@ export function Hero({ lang }: { lang: Locale }) {
             <Button href={href(lang, "/work")} variant="ghost">{c.work}</Button>
           </motion.div>
 
-          <motion.div
-            className="mt-12 flex items-center gap-4"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 1 }}
-          >
-            <div className="flex -space-x-2 rtl:space-x-reverse">
-              {["AG", "TG", "F", "T", "N"].map((a, k) => (
-                <span
-                  key={a}
-                  className="grid size-9 place-items-center rounded-full border-2 border-bg text-[10px] font-bold text-[#fff]"
-                  style={{ background: ["#7c3aed", "#b8860b", "#2563eb", "#0f9d8a", "#ea580c"][k] }}
-                >
-                  {a}
-                </span>
-              ))}
-            </div>
-            <p className="text-xs text-muted">
-              <span className="text-gold-400">★★★★★</span>
-              <br />
-              {c.trust}
-            </p>
-          </motion.div>
         </div>
 
         {/* emblem */}
@@ -223,19 +162,7 @@ export function Hero({ lang }: { lang: Locale }) {
               </svg>
             </FloatCard>
 
-            <FloatCard className="top-[40%] -end-2 hidden sm:-end-10 sm:block" delay={1.3}>
-              <div className="flex items-center gap-2">
-                <span className="grid size-7 place-items-center rounded-full bg-gold-500/15 text-gold-400">
-                  <Bot className="size-4" />
-                </span>
-                <div className="text-[11px] text-muted">{lang === "ar" ? "المساعد الذكي" : "AI Assistant"}</div>
-              </div>
-              <div className="mt-2 max-w-44 rounded-xl rounded-ss-sm bg-fg/[0.06] px-3 py-2 text-xs leading-5 text-fg-2">
-                {lang === "ar" ? "أبشر! حجزت لك الموعد الساعة ٤ العصر ✨" : "Done! Your appointment is booked for 4 PM ✨"}
-              </div>
-            </FloatCard>
-
-            <FloatCard className="bottom-[4%] start-[2%]" delay={1.5}>
+            <FloatCard className="bottom-[8%] -end-2 sm:-end-6" delay={1.5}>
               <div className="flex items-center gap-2 text-[11px] text-muted">
                 <CircleCheck className="size-3.5 text-emerald-400" />
                 {lang === "ar" ? "إقرار ضريبة القيمة المضافة" : "VAT return"}
@@ -246,16 +173,6 @@ export function Hero({ lang }: { lang: Locale }) {
               </div>
             </FloatCard>
 
-            <FloatCard className="bottom-[18%] -end-2 hidden sm:end-0 sm:block" delay={1.7}>
-              <div className="flex items-center gap-2 text-[11px] text-muted">
-                <Code2 className="size-3.5 text-sky-400" /> deploy.ts
-              </div>
-              <pre dir="ltr" className="mt-1 font-mono text-[10px] leading-4 text-fg-2">
-                <span className="text-fuchsia-400">await</span> tijan.<span className="text-sky-300">ship</span>({"{"}
-                {"\n"}  quality: <span className="text-gold-300">&quot;world-class&quot;</span>
-                {"\n"}{"}"})
-              </pre>
-            </FloatCard>
           </motion.div>
         </motion.div>
       </div>

@@ -11,6 +11,7 @@ export const contact = {
     ar: "طريق الملك فهد، حي العليا، الرياض، المملكة العربية السعودية",
     en: "King Fahd Road, Al Olaya, Riyadh, Saudi Arabia",
   } as T,
+  city: { ar: "الرياض، السعودية", en: "Riyadh, Saudi Arabia" } as T,
   hours: {
     ar: "الأحد – الخميس، ٩ صباحًا – ٦ مساءً",
     en: "Sun – Thu, 9 AM – 6 PM",
@@ -29,6 +30,10 @@ export const brand = {
   tagline: {
     ar: "برمجيات تُتوِّج أعمالك",
     en: "Software that crowns your business",
+  } as T,
+  short: {
+    ar: "برمجيات وأنظمة ذكية، ومحاسبين خبراء. شريك واحد للتقنية والمال.",
+    en: "Software, smart systems and expert accountants. One partner for tech and finance.",
   } as T,
   description: {
     ar: "تيجان شركة سعودية لتطوير البرمجيات والاستشارات المالية. نبني المواقع والتطبيقات وأنظمة ERP وCRM وحلول الأتمتة والذكاء الاصطناعي، ونوفّر محاسبين وخبراء ماليين يديرون حساباتك باحترافية.",
