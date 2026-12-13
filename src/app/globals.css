@@ -95,13 +95,28 @@
 }
 
 @layer base {
+  /* The root declares BOTH schemes on purpose. Android browsers with forced dark
+     (Samsung Internet "dark mode for websites", Chrome auto-dark) repaint any page
+     whose root only supports `light`, which turned the cream light theme muddy brown.
+     Declaring `light dark` tells them the site handles dark itself, so they leave it alone.
+     The real per-theme scheme (form controls, etc.) is set on <body> below. */
   html {
     scroll-behavior: smooth;
     background: var(--bg);
+    color-scheme: light dark;
+  }
+  body {
     color-scheme: light;
   }
-  html.dark {
+  html.dark body {
     color-scheme: dark;
+  }
+  /* Samsung Internet skips its own darkening when the site ships a
+     prefers-color-scheme rule. The light theme stays light even when the phone is dark. */
+  @media (prefers-color-scheme: dark) {
+    html:not(.dark) {
+      background: var(--bg);
+    }
   }
   body {
     background: var(--bg);
