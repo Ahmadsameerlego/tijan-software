@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import Script from "next/script";
 import { Alexandria, IBM_Plex_Sans_Arabic } from "next/font/google";
@@ -17,6 +17,12 @@ const body = IBM_Plex_Sans_Arabic({
 });
 
 export const dynamicParams = false;
+
+// Tell browsers the site has its own light + dark themes, so Android forced-dark
+// (Samsung Internet, Chrome auto-dark) does not repaint the light theme.
+export const viewport: Viewport = {
+  colorScheme: "light dark",
+};
 
 export function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
